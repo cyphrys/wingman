@@ -34,7 +34,9 @@ export async function processes() {
     return JSON.parse(out).map(([pid, ppid, name, exe, ram, vram]) => ({ pid, ppid, name: name || '', exe: exe || '', ram: ram || 0, vram: vram || 0 }));
   }
   const out = await run('ps', ['-axo', 'pid=,ppid=,rss=,comm='], 10e3);
-  return out.split('\n').map((l) => l.match(/^\s*(\d+)\s+(\d+)\s+(\d+)\s+(.+)$/)).filter(Boolean).map((m) => ({ pid: +m[1], ppid: +m[2], ram: +m[3] * 1024, vram: 0, exe: m[4], name: path.basename(m[4]) }));
+  // Linux: ps gives only a short name, the program's full path is behind /proc/<pid>/exe (not readable for other users' programs)
+  const full = (pid, comm) => { if (process.platform !== 'linux') return comm; try { return fs.readlinkSync(`/proc/${pid}/exe`).replace(/ \(deleted\)$/, ''); } catch { return comm; } };
+  return out.split('\n').map((l) => l.match(/^\s*(\d+)\s+(\d+)\s+(\d+)\s+(.+)$/)).filter(Boolean).map((m) => ({ pid: +m[1], ppid: +m[2], ram: +m[3] * 1024, vram: 0, exe: full(m[1], m[4]), name: path.basename(m[4]) }));
 }
 
 const norm = (s) => (IS_WIN ? String(s).replace(/\//g, '\\').toLowerCase() : String(s));

@@ -4,7 +4,7 @@ import path from 'node:path';
 import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { fakePc } from './fake-pc.mjs';
-const ROOT = path.resolve(process.argv[2]); fs.rmSync(ROOT, { recursive: true, force: true }); const DATA = path.join(ROOT, 'data'); fs.mkdirSync(DATA, { recursive: true });
+fs.rmSync(process.argv[2], { recursive: true, force: true }); fs.mkdirSync(process.argv[2], { recursive: true }); const ROOT = fs.realpathSync.native(process.argv[2]); const DATA = path.join(ROOT, 'data'); fs.mkdirSync(DATA, { recursive: true });
 const PORT = 4783, B = `http://127.0.0.1:${PORT}`, SRC = path.join(import.meta.dirname, '..', 'src');
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process.exitCode = 1; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), has = (p) => fs.existsSync(p);
