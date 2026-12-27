@@ -12,7 +12,7 @@
   <img alt="MCP server" src="https://img.shields.io/badge/MCP-13%20tools-1b2436?style=flat-square">
 </p>
 
-<p align="center"><a href="https://maxspecterzero.github.io/wingman/"><b>Website</b></a> &nbsp;|&nbsp; <a href="https://github.com/MaxSpecterZero/wingman/releases/latest"><b>Download</b></a> &nbsp;|&nbsp; <a href="#install"><b>Install</b></a></p>
+<p align="center"><a href="https://cyphrys.github.io/wingman/"><b>Website</b></a> &nbsp;|&nbsp; <a href="https://github.com/cyphrys/wingman/releases/latest"><b>Download</b></a> &nbsp;|&nbsp; <a href="#install"><b>Install</b></a></p>
 
 <p align="center"><img src="docs/mission.png" alt="The Mission page: brief the crew, pick the lead, mid and light models, follow every step" width="900"></p>
 
@@ -44,19 +44,19 @@ Needs [Node.js 20+](https://nodejs.org). Git is recommended (worktrees, recipes)
 **macOS and Linux**
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/MaxSpecterZero/wingman/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/cyphrys/wingman/main/scripts/install.sh | sh
 ```
 
 **Windows (PowerShell)**
 
 ```powershell
-irm https://raw.githubusercontent.com/MaxSpecterZero/wingman/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/cyphrys/wingman/main/scripts/install.ps1 | iex
 ```
 
 **Or by hand, anywhere**
 
 ```sh
-git clone https://github.com/MaxSpecterZero/wingman ~/.wingman/app
+git clone https://github.com/cyphrys/wingman ~/.wingman/app
 node ~/.wingman/app/bin/wingman.mjs install          # Claude Code
 node ~/.wingman/app/bin/wingman.mjs install --client all
 ```
@@ -69,7 +69,7 @@ Then check the setup:
 wingman doctor
 ```
 
-**Release downloads** (if you'd rather not use the one-liners): [Releases](https://github.com/MaxSpecterZero/wingman/releases/latest) has a package per system. Unpack it somewhere it can stay, then run the installer inside: `Install Wingman.cmd` on Windows (includes `Wingman.exe`, the native window), `Install Wingman.command` on macOS (right-click > Open the first time), `./install` on Linux. You can also run `scripts/install.sh` or `scripts\install.ps1` from a clone: both install from the folder they are in.
+**Release downloads** (if you'd rather not use the one-liners): [Releases](https://github.com/cyphrys/wingman/releases/latest) has a package per system. Unpack it somewhere it can stay, then run the installer inside: `Install Wingman.cmd` on Windows (includes `Wingman.exe`, the native window), `Install Wingman.command` on macOS (right-click > Open the first time), `./install` on Linux. You can also run `scripts/install.sh` or `scripts\install.ps1` from a clone: both install from the folder they are in.
 
 ## Connect your models
 
@@ -282,7 +282,7 @@ Settings live in `config.json` in the data folder (`~/.wingman`, or `WINGMAN_DAT
 ## Develop
 
 ```sh
-git clone https://github.com/MaxSpecterZero/wingman && cd wingman
+git clone https://github.com/cyphrys/wingman && cd wingman
 node bin/wingman.mjs doctor
 npm test                       # offline suite, no model is called
 node test/run-all.mjs --live   # also the tests that call real Codex models
@@ -294,4 +294,4 @@ Ideas borrowed, with thanks, from the patterns of open projects in this space: a
 
 ## Licence
 
-[MIT](LICENSE) © Max Specter
+[MIT](LICENSE) © Cyphrys

@@ -8,7 +8,7 @@ import { DATA_DIR, parseRef } from './config.mjs';
 export const PRESETS = {
   openai:     { label: 'OpenAI',          baseUrl: 'https://api.openai.com/v1',                                  keyEnv: 'OPENAI_API_KEY',     models: ['gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna', 'gpt-5.1', 'gpt-5-mini'] },
   deepseek:   { label: 'DeepSeek',        baseUrl: 'https://api.deepseek.com/v1',                                keyEnv: 'DEEPSEEK_API_KEY',   models: ['deepseek-chat', 'deepseek-reasoner'] },
-  openrouter: { label: 'OpenRouter',      baseUrl: 'https://openrouter.ai/api/v1',                               keyEnv: 'OPENROUTER_API_KEY', models: ['deepseek/deepseek-chat', 'qwen/qwen3-coder', 'moonshotai/kimi-k2'], headers: { 'HTTP-Referer': 'https://github.com/MaxSpecterZero/wingman', 'X-Title': 'Wingman' } },
+  openrouter: { label: 'OpenRouter',      baseUrl: 'https://openrouter.ai/api/v1',                               keyEnv: 'OPENROUTER_API_KEY', models: ['deepseek/deepseek-chat', 'qwen/qwen3-coder', 'moonshotai/kimi-k2'], headers: { 'HTTP-Referer': 'https://github.com/cyphrys/wingman', 'X-Title': 'Wingman' } },
   anthropic:  { label: 'Anthropic',       baseUrl: 'https://api.anthropic.com/v1',                               keyEnv: 'ANTHROPIC_API_KEY',  models: ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-fable-5-2'] },
   gemini:     { label: 'Google Gemini',   baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',    keyEnv: 'GEMINI_API_KEY',     models: ['gemini-2.5-flash', 'gemini-2.5-pro'] },
   groq:       { label: 'Groq',            baseUrl: 'https://api.groq.com/openai/v1',                             keyEnv: 'GROQ_API_KEY',       models: ['llama-3.3-70b-versatile', 'qwen/qwen3-32b'] },

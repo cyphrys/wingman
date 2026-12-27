@@ -127,7 +127,7 @@ function appShortcut(off) {
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleName</key><string>Wingman</string><key>CFBundleDisplayName</key><string>Wingman</string>
-<key>CFBundleIdentifier</key><string>dev.maxspecter.wingman</string><key>CFBundleVersion</key><string>${VERSION}</string>
+<key>CFBundleIdentifier</key><string>dev.cyphrys.wingman</string><key>CFBundleVersion</key><string>${VERSION}</string>
 <key>CFBundleShortVersionString</key><string>${VERSION}</string><key>CFBundleExecutable</key><string>Wingman</string>
 <key>CFBundleIconFile</key><string>wingman</string><key>CFBundlePackageType</key><string>APPL</string>
 <key>LSUIElement</key><false/><key>NSHighResolutionCapable</key><true/>

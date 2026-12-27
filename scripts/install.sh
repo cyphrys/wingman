@@ -1,11 +1,11 @@
 #!/usr/bin/env sh
 # Wingman installer for Linux and macOS.
-#   curl -fsSL https://raw.githubusercontent.com/MaxSpecterZero/wingman/main/scripts/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/cyphrys/wingman/main/scripts/install.sh | sh
 #   or, from an unpacked release or a clone: sh scripts/install.sh (installs from that folder)
 # Options (env): WINGMAN_HOME (code, default ~/.wingman/app)  WINGMAN_CLIENT (claude | cursor | all …)  WINGMAN_REF (branch/tag)
 set -eu
 
-REPO="https://github.com/MaxSpecterZero/wingman"
+REPO="https://github.com/cyphrys/wingman"
 APP="${WINGMAN_HOME:-$HOME/.wingman/app}"
 REF="${WINGMAN_REF:-main}"
 BIN="$HOME/.local/bin"

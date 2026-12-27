@@ -12,10 +12,10 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Product>Wingman</Product>
     <Description>Wingman: worker AIs under your lead AI</Description>
-    <Company>Max Specter</Company>
-    <Authors>Max Specter</Authors>
-    <Copyright>(c) 2026 Max Specter, MIT licence</Copyright>
-    <Version>2.4.0</Version>
+    <Company>Cyphrys</Company>
+    <Authors>Cyphrys</Authors>
+    <Copyright>(c) 2026 Cyphrys, MIT licence</Copyright>
+    <Version>2.4.1</Version>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>false</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>

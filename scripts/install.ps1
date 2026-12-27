@@ -1,9 +1,9 @@
 # Wingman installer for Windows (PowerShell 5.1+).
-#   irm https://raw.githubusercontent.com/MaxSpecterZero/wingman/main/scripts/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/cyphrys/wingman/main/scripts/install.ps1 | iex
 #   or, from an unpacked release or a clone: powershell -ExecutionPolicy Bypass -File scripts\install.ps1 (installs from that folder)
 # Options (env): WINGMAN_HOME (code, default ~\.wingman\app)  WINGMAN_CLIENT (claude | cursor | all …)  WINGMAN_REF (branch/tag)  WINGMAN_NO_EXE=1 (skip the desktop app download)
 $ErrorActionPreference = 'Stop'
-$Repo = 'https://github.com/MaxSpecterZero/wingman'
+$Repo = 'https://github.com/cyphrys/wingman'
 $App = if ($env:WINGMAN_HOME) { $env:WINGMAN_HOME } else { Join-Path $HOME '.wingman\app' }
 $Ref = if ($env:WINGMAN_REF) { $env:WINGMAN_REF } else { 'main' }
 $Bin = Join-Path $HOME '.wingman\bin'
