@@ -18,6 +18,9 @@ import { inspect, scorecard, gate } from './inspector.mjs';
 import { CANARIES } from './canaries.mjs';
 import { OS, shellHint } from './platform.mjs';
 import { HOST_REF, HOST_LABEL, HOST_NOTE, isHostRef } from './host.mjs';
+import { localStatus, localAction, localBusy, onLocalChange } from './localapps.mjs';
+import { storageStatus, storageAction, storageBusy, onStorageChange } from './storage.mjs';
+import { jettisonStatus, jettisonAction, jettisonBusy, jettisonBrief, jettisonLook, jettisonAdvise, onJettisonChange } from './jettison-desk.mjs';
 import { discover, discovery, discovered, isDiscovering, isNewModel, findUpgrades, applyUpgrades } from './discover.mjs';
 
 let cfg = loadConfig();
@@ -127,6 +130,10 @@ function push(t, data) {
   const msg = `data: ${JSON.stringify({ t, data })}\n\n`;
   for (const res of sse) { try { res.write(msg); } catch { sse.delete(res); } }
 }
+const localError = (e) => ({ apps: [], error: e.message });
+onLocalChange(() => { localStatus(true).then((apps) => push('local', { apps }), (e) => push('local', localError(e))); });
+onStorageChange((s) => push('storage', s));
+onJettisonChange((s) => push('jettison', s));
 function summary(j) {
   const { brief, schema, rounds, ...rest } = j;
   return { ...rest, brief: (brief || '').slice(0, 300), roundsCount: rounds?.length || 0, lastEvent: events.get(j.id)?.at(-1) || null };
@@ -867,7 +874,7 @@ function body(req) {
   });
 }
 function send(res, code, obj) { res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(JSON.stringify(obj)); }
-const STATIC = { woff2: 'font/woff2', txt: 'text/plain; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', webmanifest: 'application/manifest+json', ico: 'image/x-icon' };
+const STATIC = { woff2: 'font/woff2', txt: 'text/plain; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', webmanifest: 'application/manifest+json', ico: 'image/x-icon', webp: 'image/webp' };
 const okHost = (h) => new RegExp(`^(127\\.0\\.0\\.1|localhost|\\[::1\\]):${cfg.port}$`).test(String(h || ''));
 
 const server = http.createServer(async (req, res) => {
@@ -879,10 +886,11 @@ const server = http.createServer(async (req, res) => {
   try {
     if (req.method === 'GET' && p === '/health') return send(res, 200, { ok: true, pid: process.pid, version: VERSION, os: OS, running: runningCount(), queued: queue.length });
     if (req.method === 'GET' && (p === '/' || p === '/index.html')) {
-      const html = fs.readFileSync(path.join(ROOT_DIR, 'dashboard', 'index.html'), 'utf8').replace('__WINGMAN_TOKEN__', TOKEN);
+      const html = fs.readFileSync(path.join(ROOT_DIR, 'dashboard', 'index.html'), 'utf8').replace('__WINGMAN_TOKEN__', TOKEN)
+        .replace('__WINGMAN_FROM__', ['none', 'same-origin'].includes(req.headers['sec-fetch-site'] || 'none') ? 'user' : 'link');   // opened by another site: the address may show a page, not start something
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer' }); return res.end(html);
     }
-    if (req.method === 'GET' && /^\/((fonts|icons)\/[\w.-]+\.(woff2|txt|png|svg|ico)|icon\.svg|manifest\.webmanifest)$/.test(p)) {
+    if (req.method === 'GET' && /^\/((fonts|icons)\/[\w.-]+\.(woff2|txt|png|svg|ico|webp)|icon\.svg|manifest\.webmanifest)$/.test(p)) {
       const fp = path.join(ROOT_DIR, 'dashboard', ...p.slice(1).split('/'));
       if (!fs.existsSync(fp)) return send(res, 404, { error: 'not found' });
       res.writeHead(200, { 'content-type': STATIC[p.split('.').pop()], 'cache-control': 'max-age=86400' }); return res.end(fs.readFileSync(fp));
@@ -924,6 +932,10 @@ const server = http.createServer(async (req, res) => {
     }
     // reading providers, models and repos needs the token too (the dashboard and the tools have it)
     if (req.method === 'GET' && p.startsWith('/api/') && !authed) return send(res, 403, { error: 'bad token' });
+    if (req.method === 'GET' && p === '/api/local') return send(res, 200, await localStatus(url.searchParams.get('fresh') === '1').then((apps) => ({ apps }), localError));
+    if (req.method === 'GET' && p === '/api/storage') return send(res, 200, await storageStatus().catch((e) => ({ enabled: true, error: e.message })));
+    if (req.method === 'GET' && p === '/api/jettison') return send(res, 200, await jettisonStatus());
+    if (req.method === 'GET' && p === '/api/jettison/brief') { touch(); return send(res, 200, jettisonBrief()); }
     if (req.method === 'GET' && p === '/api/providers') return send(res, 200, { providers: listProviders(), presets: PRESETS });
     if (req.method === 'GET' && p === '/api/models') { if (url.searchParams.get('fresh') === '1' && ['cli', 'app'].some((x) => claudeAuthAge(x) > 60e3 || claudeState(x).loggedIn !== true)) await Promise.race([refreshAllClaudeAuth(), new Promise((r) => setTimeout(r, 8e3))]); return send(res, 200, modelCatalog()); }
     if (req.method === 'GET' && (m = p.match(/^\/api\/providers\/([\w-]+)\/models$/))) return send(res, 200, { models: await listModels(m[1]) });
@@ -944,10 +956,28 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, { ok: true, id: m[1], ...c });
       }
       const sess = req.headers['x-wingman-session'] || b.session;
-      if (req.headers['x-wingman-session']) optIn(req.headers['x-wingman-session']); else if (p !== '/api/steps' && p !== '/api/host') optIn(b.session);
+      if (p.startsWith('/api/jettison/')) { /* Jettison uses no workers: the chat stays off */ } else if (req.headers['x-wingman-session']) optIn(req.headers['x-wingman-session']); else if (p !== '/api/steps' && p !== '/api/host') optIn(b.session);
       if (sess && !b.session) b.session = sess;
       // opens a visible terminal on this machine running `claude auth login` (the user signs in there; Wingman never sees it)
       if (p === '/api/claude/login') { const src = b.engine === 'app' ? 'app' : 'cli'; try { return send(res, 200, openClaudeLogin(src)); } catch (e) { return send(res, 400, { error: e.message }); } }
+      if ((m = p.match(/^\/api\/local\/([\w-]+)\/(start|stop)$/))) {
+        touch(); const work = localAction(m[1], m[2], b.part); log('local app', m[1], m[2], b.part || 'all');
+        if (b.wait) await work;
+        return send(res, 200, { ok: true, app: b.wait ? (await localStatus(true)).find((a) => a.id === m[1]) : undefined });
+      }
+      if ((m = p.match(/^\/api\/storage\/(\w+)$/))) {
+        // deleting files is the user's own click in the app: a chat's tools never reach it
+        if (sess && sess !== 'app') return send(res, 403, { error: 'only the Wingman app can do this' });
+        touch(); const { done } = storageAction(m[1], { id: b.id, path: b.path, choices: b.choices }); log('storage', m[1], b.id || '');
+        return send(res, 200, b.wait ? await done : { ok: true });
+      }
+      if (p === '/api/jettison/look') { touch(); log('jettison look'); return send(res, 200, await jettisonLook(sess)); }   // only reads
+      if (p === '/api/jettison/advice') { touch(); const r = jettisonAdvise(b, sess); log('jettison advice', r.taken); return send(res, 200, r); }   // words only: a chat can't clean
+      if ((m = p.match(/^\/api\/jettison\/(\w+)$/))) {
+        if (sess && sess !== 'app') return send(res, 403, { error: 'only the Wingman app can do this' });
+        touch(); const { done } = jettisonAction(m[1], b); log('jettison', m[1], Array.isArray(b.items) ? b.items.length + ' items' : '');
+        return send(res, 200, b.wait ? await done : { ok: true });
+      }
       if (p === '/api/jobs') { mustBeOn(sess); return send(res, 200, resultFor(createJob(b))); }
       if (p === '/api/squads') { mustBeOn(sess); const s = createSquad(b); return send(res, 200, squadResult(s)); }
       if (p === '/api/consensus') { mustBeOn(sess); touch(); return send(res, 200, await consensus(b)); }
@@ -1015,6 +1045,7 @@ syncCodexRules();
 server.listen(cfg.port, '127.0.0.1', () => {
   fs.writeFileSync(path.join(DATA_DIR, 'token'), TOKEN, { mode: 0o600 });
   fs.writeFileSync(path.join(DATA_DIR, 'broker.pid'), String(process.pid));
+  fs.writeFileSync(path.join(DATA_DIR, 'run.json'), JSON.stringify({ node: process.execPath, broker: path.join(ROOT_DIR, 'src', 'broker.mjs') }));   // how Wingman Phone starts this program when it is off
   log('broker up on', cfg.port, 'pid', process.pid, 'v' + VERSION, OS);
   console.log(`wingman broker http://127.0.0.1:${cfg.port}`);
 });
@@ -1027,7 +1058,7 @@ setTimeout(() => { if (discoveryDue()) runDiscovery('on start').catch((e) => log
 setInterval(() => { if (discoveryDue()) runDiscovery('scheduled').catch((e) => log('model check failed', e.message)); }, 10 * 60e3).unref();
 // Optional by design: when nothing is happening the broker stops itself. The next Wingman call starts it again.
 setInterval(() => {
-  const busy = runningCount() > 0 || queue.length > 0 || canaryBusy || sse.size > 0 || consensusRuns.some((c) => c.status === 'running');
+  const busy = runningCount() > 0 || queue.length > 0 || canaryBusy || localBusy() || storageBusy() || jettisonBusy() || sse.size > 0 || consensusRuns.some((c) => c.status === 'running');
   if (busy) { touch(); return; }
   if (Date.now() - lastActive > (cfg.idleMin || 20) * 60e3) {
     log('idle for', cfg.idleMin, 'min: stopping');

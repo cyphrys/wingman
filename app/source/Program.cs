@@ -14,13 +14,20 @@ namespace WingmanApp;
 static class Program
 {
     [STAThread]
-    static void Main()
+    static void Main(string[] args)
     {
+        // Wingman.exe --page storage/check opens on that page (a shortcut can use it); letters, dashes and slashes only
+        int at = Array.IndexOf(args, "--page");
+        string page = at >= 0 && at + 1 < args.Length && args[at + 1].All(c => char.IsAsciiLetterLower(c) || c is '-' or '/') ? args[at + 1] : "";
         using var mutex = new Mutex(true, @"Local\Wingman.App.Single", out bool first);
         using var showEvt = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\Wingman.App.Show");
-        if (!first) { showEvt.Set(); return; } // already open: bring that window forward
+        if (!first) // already open: bring that window forward, on the asked page
+        {
+            try { if (page != "") File.WriteAllText(Path.Combine(Paths.Find().Data, "app-page.txt"), page); } catch { }
+            showEvt.Set(); return;
+        }
         ApplicationConfiguration.Initialize();
-        Application.Run(new MainForm(showEvt));
+        Application.Run(new MainForm(showEvt, page));
     }
 }
 
@@ -121,9 +128,11 @@ sealed class MainForm : Form
     static readonly HttpClient http = new() { Timeout = TimeSpan.FromSeconds(3) };
     readonly string windowFile;
     bool webReady;
+    string page;
 
-    public MainForm(EventWaitHandle showEvt)
+    public MainForm(EventWaitHandle showEvt, string startPage)
     {
+        page = startPage;
         Text = "Wingman";
         BackColor = Bg;
         MinimumSize = new Size(380, 520);
@@ -261,7 +270,8 @@ sealed class MainForm : Form
             web.CoreWebView2.DocumentTitleChanged += (_, _) => Text = web.CoreWebView2.DocumentTitle is { Length: > 0 } t && t != "Wingman" ? "Wingman · " + t : "Wingman";
             webReady = true;
         }
-        web.CoreWebView2.Navigate(paths.Url + "#deck");
+        web.CoreWebView2.Navigate(paths.Url + "#" + (page != "" ? page : "deck"));
+        page = "";
     }
 
     async Task CheckBroker()
@@ -282,6 +292,10 @@ sealed class MainForm : Form
     {
         if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
         Show(); Activate(); TopMost = true; TopMost = false;
+        var file = Path.Combine(paths.Data, "app-page.txt");
+        try { if (!File.Exists(file)) return; page = File.ReadAllText(file).Trim(); File.Delete(file); } catch { return; }
+        // the dashboard follows the address; while it is still starting, OpenDashboard picks the page up
+        if (page != "" && webReady && web.Visible) { web.CoreWebView2.Navigate(paths.Url + "#" + page); page = ""; }
     }
 
     // ---- window position ----

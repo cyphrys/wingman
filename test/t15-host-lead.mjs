@@ -57,7 +57,7 @@ const env = { ...process.env, WINGMAN_DATA: DATA, WINGMAN_CLAUDE: IN, WINGMAN_CL
 for (const k of Object.keys(env)) if (/^CLAUDE_CODE_|^CLAUDECODE$/.test(k)) delete env[k];
 const broker = spawn(process.execPath, [path.join(import.meta.dirname, '..', 'src', 'broker.mjs')], { env, stdio: ['ignore', 'ignore', 'inherit'], windowsHide: true });
 for (let i = 0; i < 120; i++) { try { if ((await fetch(B + '/health')).ok) break; } catch { /* not up yet */ } await sleep(250); }
-const TOKEN = fs.readFileSync(path.join(DATA, 'token'), 'utf8').trim();
+for (let i = 0; i < 100 && !fs.existsSync(path.join(DATA, 'token')); i++) await new Promise((r) => setTimeout(r, 50)); const TOKEN = fs.readFileSync(path.join(DATA, 'token'), 'utf8').trim();
 const api = async (method, p, body, sess = 'cli') => {
   const r = await fetch(B + p, { method, headers: { 'content-type': 'application/json', 'x-wingman-token': TOKEN, ...(sess ? { 'x-wingman-session': sess } : {}) }, body: body ? JSON.stringify(body) : undefined });
   return { status: r.status, json: await r.json().catch(() => ({})) };

@@ -80,6 +80,7 @@ ${amber('Broker & app')}
   app                              open the Wingman app window (dashboard)
   open [page]                      open the dashboard in your browser (deck, jobs, squads, providers, routing, inspector, git)
   doctor                           check node, git, gh, Codex, providers, data folder, port
+  local [start|stop <id> [part]]   start or fully stop the local AI apps set up in local-apps.json
   logs [-f]                        broker log (follow with -f)
 
 ${amber('Models')}
@@ -169,6 +170,24 @@ async function main() {
       return;
     }
     case 'open': await ensureBroker(); openUrl(`${BASE}/${o._[0] ? '#' + o._[0] : ''}`); return;
+    case 'local': {
+      const [act, id, part] = o._;
+      if (act && !['start', 'stop'].includes(act)) die('wingman local [start|stop <id> [part]]');
+      const { apps, error } = await api('GET', '/api/local?fresh=1');
+      if (error) die(error);
+      if (act) {
+        const target = id || (apps.length === 1 ? apps[0].id : die('which one? ' + apps.map((a) => a.id).join(', ')));
+        console.log(dim(`${act === 'stop' ? 'stopping' : 'starting'} ${target}…`));
+        const { app } = await api('POST', `/api/local/${target}/${act}`, { part, wait: true }, { timeoutMs: 15 * 60e3 });
+        if (J) return out(app, true);
+        if (app.error) die(app.error);
+        apps.splice(0, apps.length, app);
+      }
+      if (J) return out(apps, true);
+      if (!apps.length) console.log(dim(`no local apps yet: describe them in ${path.join(DATA_DIR, 'local-apps.json')} (see README)`));
+      for (const a of apps) { console.log(`${a.state === 'off' ? dim('○') : green('●')} ${a.name} ${dim(a.id)}`); for (const p of a.parts) console.log(`    ${p.name.padEnd(24)} ${p.state.padEnd(11)} ${p.processes ? dim(`${(p.ram / 2 ** 30).toFixed(1)} GB RAM · ${(p.vram / 2 ** 30).toFixed(1)} GB graphics`) : ''}`); }
+      return;
+    }
     case 'logs': {
       const f = path.join(DATA_DIR, 'logs', 'broker.log');
       if (!fs.existsSync(f)) die('no log yet');
@@ -415,7 +434,7 @@ async function main() {
       return;
     }
     case 'completion': {
-      const cmds = 'start stop status app open doctor logs providers models claude effort route config run squad ask jobs job wait cancel approve reject revise canary review commit pr changelog tests audit ci explain docs git install completion version help';
+      const cmds = 'start stop status app open doctor local logs providers models claude effort route config run squad ask jobs job wait cancel approve reject revise canary review commit pr changelog tests audit ci explain docs git install completion version help';
       const sh = o._[0] || 'bash';
       if (sh === 'bash') console.log(`complete -W "${cmds}" wingman`);
       else if (sh === 'zsh') console.log(`#compdef wingman\n_arguments '1:command:(${cmds})'\ncompdef _wingman wingman 2>/dev/null`);

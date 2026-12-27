@@ -9,7 +9,7 @@
   <img alt="Node 20+" src="https://img.shields.io/badge/node-20%2B-4fd6e8?style=flat-square">
   <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-4fd6e8?style=flat-square">
   <img alt="Windows, macOS, Linux" src="https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-1b2436?style=flat-square">
-  <img alt="MCP server" src="https://img.shields.io/badge/MCP-13%20tools-1b2436?style=flat-square">
+  <img alt="MCP server" src="https://img.shields.io/badge/MCP-14%20tools-1b2436?style=flat-square">
 </p>
 
 <p align="center"><a href="https://cyphrys.github.io/wingman/"><b>Website</b></a> &nbsp;|&nbsp; <a href="https://github.com/cyphrys/wingman/releases/latest"><b>Download</b></a> &nbsp;|&nbsp; <a href="#install"><b>Install</b></a></p>
@@ -135,6 +135,51 @@ wingman models auto on      # switch to newer versions by themselves when they a
 
 Where the lists come from: the model list the Codex CLI keeps for your plan (only the models it shows, never its account fields), Claude Code's aliases (or Anthropic's `/v1/models` when you saved an Anthropic key or set `ANTHROPIC_API_KEY`), and each connected provider's `/models`. A source that is down keeps its last list. The first check only records what is there, so nothing is called new on day one. Aliases such as `opus` or `deepseek-chat` are never "upgraded": they already follow the newest.
 
+## Local AI on one switch
+
+Running a model or an agent on your own machine? The **Local AI** page starts it, shows the memory it uses, and stops all of it, background processes included. Describe it once in `local-apps.json` in the data folder (`~/.wingman`); the page appears by itself.
+
+```json
+{ "apps": [ { "id": "my-ai", "name": "My local AI", "parts": [
+  { "id": "model", "name": "Model server", "start": ["/opt/llm/start.sh"], "stop": ["/opt/llm/stop.sh"],
+    "ready": "http://127.0.0.1:8080/v1/models", "folders": ["/opt/llm"] }
+] } ] }
+```
+
+Parts start in order and stop in reverse. Stopping runs the part's own `stop` command, then ends any program still running from inside its `folders`, so list only folders that belong to that app. `ready` is a URL that answers when the part is up; for a desktop app use `"gui": true` and `"main": "App.exe"`. Commands are read only from this file, never from the API.
+
+```sh
+wingman local                  # what is on, and what it uses
+wingman local start my-ai
+wingman local stop my-ai
+```
+
+## Jettison: clean drive C (Windows)
+
+<p align="center"><img src="docs/jettison.png" width="820" alt="The Jettison page with Claude's advice and sizes, on a made-up drive"></p>
+
+The **Jettison** page (G then T) finds what fills your system drive: caches of AI apps, build tools and other desktop apps, Adobe and Windows leftovers, old crash reports and your Downloads.
+
+1. **Scan with Claude** starts a Claude chat right away. Claude measures drive C with `wingman_jettison`, looks at what it finds and judges every item: clear it, keep it, or your call. With [Wingman Phone](https://github.com/cyphrys/wingman-phone) on this PC the chat starts by itself; otherwise the Claude app opens with the message ready and you press Send.
+2. **The list** shows each item with its size, what it costs you if it goes, and Claude's verdict. Big things that Claude found outside the list are shown below it. Claude only reads and advises. It can't add items, tick anything for you or start a cleanup. Without the Claude app, or if you press **List without Claude**, you get the same list without verdicts.
+3. **You choose and confirm.** Caches are deleted, because their apps make them again. Files such as downloads are held for 7 days on the **Held files** tab, where Restore puts them back.
+
+Chats, sessions, memory, sign-ins and settings of AI apps are locked: they never reach the list. Browsers are left out. The cache of a running app stays until you close the app. Nothing scans or cleans by itself.
+
+Settings are optional, in `jettison.json` in the data folder: `downloads` (list of download folders), `hold` (folder for held files) and `holdDays`.
+
+You can add a **Job folders** tab with a storage engine of your own, named in `storage.json` in the data folder:
+
+```json
+{ "command": ["python", "-I", "my-engine.py"] }
+```
+
+It gets one word as its argument (`status`, `check`, `apply`, `clear`, `move`, `ask`, `open`), the choice as JSON on stdin, and answers with one JSON object per line. `src/storage.mjs` describes the format. Without the file the tab stays hidden.
+
+## On your phone
+
+[Wingman Phone](https://github.com/cyphrys/wingman-phone) is a separate Android app and PC program. It rings when a Claude chat needs you, and lets you answer, steer and stop it, start new chats and run Jettison. It works with or without Wingman and uses a relay in your own free Cloudflare account.
+
 ## Who does what
 
 ```sh
@@ -246,6 +291,7 @@ Pages: **Mission** (the home: composer and live step rows), **Deck** (the format
 | `wingman_recipe` | the git and GitHub shortcuts above |
 | `wingman_wait`, `wingman_review`, `wingman_result`, `wingman_cancel` | the job loop |
 | `wingman_status`, `wingman_providers`, `wingman_canary`, `wingman_note`, `wingman_switch` | state, providers (no keys), exams, timeline notes, per-chat on/off |
+| `wingman_jettison` | scan drive C, read the list and send a verdict per item (works with Wingman off, can't clean) |
 
 ## Configuration
 

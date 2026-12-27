@@ -39,6 +39,12 @@ export function openUrl(url) {
   spawn(cmd, args, { windowsHide: true, detached: true, stdio: 'ignore' }).on('error', () => {}).unref();
 }
 
+/** Open an app link that carries text (claude://…?q=…&folder=…). explorer.exe can split such an address at = and &, the link opener takes it whole. */
+export function openAppLink(url) {
+  if (!IS_WIN) return openUrl(url);
+  spawn('rundll32.exe', ['url.dll,FileProtocolHandler', url], { windowsHide: true, detached: true, stdio: 'ignore' }).on('error', () => {}).unref();
+}
+
 /** Is a process with this image name running? (best effort, false when unknown) */
 export function isRunning(pattern) {
   try {

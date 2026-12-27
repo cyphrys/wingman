@@ -110,6 +110,14 @@ Returns a squad id at once: wingman_wait {squad} for the results, then wingman_r
     description: 'OPTIONAL (Wingman on only). One-call git / GitHub chores, run by the right role and checked like any job: review-diff (bug hunt on staged/uncommitted/branch changes), commit-message, pr-summary, changelog (since last tag), write-tests (isolated worktree), security-audit, explain-ci (latest failed GitHub Actions run via gh), explain-code, docs. cwd must be inside a git repo. Then wingman_wait and wingman_review.',
     inputSchema: { type: 'object', required: ['recipe', 'cwd'], properties: { recipe: { type: 'string', enum: ['review-diff', 'commit-message', 'pr-summary', 'changelog', 'write-tests', 'security-audit', 'explain-ci', 'explain-code', 'docs'] }, cwd: { type: 'string' }, base: { type: 'string', description: 'Base ref, e.g. origin/main or v1.2.0' }, extra: { type: 'string', description: 'Focus / file / run id' }, tier: { type: 'string', enum: ['lead', 'mid', 'light'] }, model: { type: 'string' } } },
   },
+  {
+    name: 'wingman_jettison', annotations: { title: 'Jettison', readOnlyHint: true },   // it measures and writes advice, it can't change a file of the user
+    description: 'Jettison is Wingman\'s cleaner for the Windows system drive. Use only when the user asks for a Jettison scan (works without switching Wingman on). action "scan": measure what takes space now and return the list (only reads, up to a minute). action "read": the newest list again, without a new scan (ids, sizes, what each thing is). action "advise": send your verdict per item id for that scan; the user sees it in the app and decides there. You cannot clean or restore with this tool, and must not delete the listed things yourself.',
+    inputSchema: { type: 'object', required: ['action'], properties: {
+      action: { type: 'string', enum: ['scan', 'read', 'advise'] }, scan: { type: 'string', description: 'advise: the scan id from read.' }, summary: { type: 'string', description: 'advise: the main point for the user, at most 400 characters.' },
+      found: { type: 'array', description: 'advise, optional: at most 12 big things on C: that the list does not have. Only shown to the user.', items: { type: 'object', required: ['name', 'why'], properties: { name: { type: 'string' }, path: { type: 'string' }, gb: { type: 'number' }, why: { type: 'string' } } } },
+      items: { type: 'array', description: 'advise: one entry per item.', items: { type: 'object', required: ['id', 'verdict', 'why'], properties: { id: { type: 'string' }, verdict: { type: 'string', enum: ['clear', 'keep', 'you'], description: 'clear = safe and worth it, keep = costs more than it gives, you = only the user can know' }, why: { type: 'string', description: 'One short plain sentence, at most 200 characters.' } } } } } },
+  },
   { name: 'wingman_providers', description: 'List the worker providers the user set up (Codex, OpenAI-compatible APIs, local models), whether each has a key and is enabled, and their models. Keys are never shown. Setting providers up is the user\'s job (dashboard Providers page or the wingman CLI).', inputSchema: { type: 'object', properties: {} } },
 ];
 
@@ -137,6 +145,7 @@ async function call(name, a) {
     }
     case 'wingman_consensus': return api('POST', '/api/consensus', { session: SESSION, question: a.question, models: a.models, cwd: a.cwd, files: a.files }, 8 * 60e3);
     case 'wingman_recipe': { const r = await api('POST', `/api/recipes/${encodeURIComponent(a.recipe)}`, { session: SESSION, cwd: a.cwd, base: a.base, extra: a.extra, tier: a.tier, model: a.model }); return { ...r, next: `Worker started. wingman_wait {ids:["${r.id}"]}, then wingman_review.` }; }
+    case 'wingman_jettison': return a.action === 'advise' ? api('POST', '/api/jettison/advice', { scan: a.scan, summary: a.summary, items: a.items, found: a.found }) : a.action === 'scan' ? api('POST', '/api/jettison/look', {}, 280000) : api('GET', '/api/jettison/brief');
     case 'wingman_providers': { const r = await api('GET', '/api/providers'); return { providers: r.providers.map((p) => ({ id: p.id, label: p.label, enabled: p.enabled, ready: p.hasKey, key: p.keySource, models: p.models.slice(0, 20), lastTest: p.lastTest })) }; }
     case 'wingman_status': {
       const s = await api('GET', '/api/state');

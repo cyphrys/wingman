@@ -64,6 +64,8 @@ button{cursor:pointer}
 .nav .n{margin-left:auto;font:600 var(--f11) var(--mono);color:var(--wing);white-space:nowrap}
 .nav .n+kbd{margin-left:6px}
 .navgap{height:var(--s3)}
+.credit{display:flex;align-items:center;gap:10px;margin:4px calc(var(--s2) * -1) 0;padding:8px var(--s2);min-height:50px;border-radius:10px;color:var(--ink);text-decoration:none}
+.credit:hover{background:rgba(255,255,255,.05)}.credit img{border-radius:50%;flex:none}.credit span{flex:1;min-width:0}.credit b{display:block;font-weight:650;font-size:var(--f13,13px);line-height:1.25}.credit small{color:var(--mute);font-size:var(--f12)}.credit svg{width:18px;height:18px;flex:none;color:var(--dim)}.credit:hover svg,.credit:focus-visible svg{color:var(--ink)}
 .rail-foot{margin-top:auto;padding:var(--s3) var(--s2) 0;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:6px;font-size:var(--f12)}
 .gauge{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center}
 .gauge .bar{grid-column:1/-1;height:4px;border-radius:4px;background:var(--panel2);overflow:hidden}
@@ -344,7 +346,8 @@ pre.out{margin:0;padding:var(--s3);background:var(--sky);border:1px solid var(--
 .nav[aria-current=page] svg{color:var(--wing)}
 .nav[data-v=mission][aria-current=page] svg{color:var(--lead)}
 .railsub{margin:var(--s4) var(--s2) 4px;font-size:var(--f11);color:var(--dim);font-weight:500}
-.recent{display:flex;flex-direction:column;gap:1px}
+.recent{display:flex;flex-direction:column;gap:1px;flex:0 1000 auto;min-height:30px;overflow:hidden}.recent>*{flex:none}.rail>*{flex-shrink:0}.rail>.nav{flex-shrink:1;min-height:28px}.rail>.recent{flex-shrink:1000}
+@media(max-height:790px){.rail>.railsub,.rail>.recent{display:none}.rail>.nav{min-height:26px}}
 .recent a,.recent button{display:flex;align-items:center;gap:9px;width:100%;height:30px;padding:0 8px;border:0;border-radius:8px;background:none;color:var(--mute);font-size:var(--f12);text-align:left;text-decoration:none;min-width:0}
 .recent a:hover,.recent button:hover{background:var(--hover);color:var(--ink)}
 .recent .sd{width:7px;height:7px;box-shadow:none}
@@ -442,6 +445,92 @@ pre.out{margin:0;padding:var(--s3);background:var(--sky);border:1px solid var(--
 /* ---------- responsive ---------- */
 @media (max-width:1180px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.rolecards{grid-template-columns:1fr}}
 @media (max-width:980px){.formation{grid-template-columns:1fr}.formation svg.sky{max-height:230px}}
+/* ---------- local AI ---------- */
+.lapp{max-width:860px}.lapp+.lapp{margin-top:var(--s4)}
+.lhead{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap}
+.lhead>div:first-child{flex:1 1 280px;min-width:0}
+.lhead h2{margin:0;font:720 24px/1.2 var(--display);letter-spacing:-.02em}
+.lhead p{margin:4px 0 0;color:var(--mute);font-size:var(--f13)}
+.lbtns{display:flex;gap:var(--s2);flex-wrap:wrap}
+.lbtns .btn{height:40px;padding:0 var(--s4);font-size:var(--f13)}
+.lparts{list-style:none;margin:var(--s5) 0 0;padding:0;border-top:1px solid var(--rule)}
+.lparts li{display:grid;grid-template-columns:8px minmax(0,1fr) auto 84px;gap:var(--s2) var(--s4);align-items:center;padding:var(--s4) 0;border-bottom:1px solid var(--rule)}
+.lparts b{font-weight:600}.lparts small{display:block;color:var(--mute);font-size:var(--f12)}
+.lparts .use{text-align:right;color:var(--mute);font:500 var(--f12)/1.5 var(--mono)}
+.lparts .btn{justify-content:center}
+.lnote{margin:var(--s4) 0 0;color:var(--mute);font-size:var(--f12)}
+.lapp .alert{margin-top:var(--s4)}
+.dot.half{background:var(--warn)}
+/* ---------- jettison ---------- */
+#jetBox{max-width:980px}
+#jtabs{margin-bottom:var(--s4)}#jtabs:empty{display:none}
+#jtabs .seg button{height:32px}#jtabs .seg i{font:600 var(--f11) var(--mono);color:var(--wing);margin-left:6px}
+.jhead{display:flex;gap:var(--s4) var(--s5);align-items:flex-start;flex-wrap:wrap}
+.jhead img{width:56px;height:56px;flex:none}
+.jhead>div:first-of-type{flex:1 1 300px;min-width:0}
+.jfree{margin:0;font:720 var(--f40)/1.05 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.jfree small{font:500 var(--f15) var(--sans);letter-spacing:0;color:var(--mute);margin-left:6px}
+.jfree .to{color:var(--wing);font-size:var(--f28);margin-left:var(--s2);white-space:nowrap}
+.jsay{margin:var(--s2) 0 0;color:var(--mute)}
+.jgo{display:flex;flex-direction:column;gap:var(--s2);align-items:flex-end}
+.jgo .btn,.jbar .btn{height:40px;padding:0 var(--s4);font-size:var(--f13)}
+.jgauge{display:flex;gap:2px;height:14px;margin:var(--s5) 0 0;border-radius:7px;overflow:hidden;background:var(--sky)}
+.jgauge i{display:block;min-width:0;transition:flex-grow .35s var(--ease)}
+.jgauge .use,.jkey .use::before{background:#33425f}.jgauge .may,.jkey .may::before{background:#256e7d}.jgauge .go,.jkey .go::before{background:var(--wing)}.jgauge .fre,.jkey .fre::before{background:#141e33}
+.jkey{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s5);margin:var(--s3) 0 0;color:var(--mute);font-size:var(--f12);font-variant-numeric:tabular-nums}
+.jkey span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}.jkey .fre::before{box-shadow:inset 0 0 0 1px var(--rule2)}
+.jclaude{display:flex;gap:var(--s3) var(--s4);align-items:center;flex-wrap:wrap;margin-top:var(--s4);background:var(--lead-soft);border-color:transparent}
+.jclaude p{margin:0;flex:1 1 320px;overflow-wrap:anywhere}.jclaude small{display:block;color:var(--mute);font-size:var(--f12);margin-top:2px}
+.jgroup{margin-top:var(--s5)}
+.jgroup>h2{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:var(--s3);align-items:center;margin:0;padding:0 0 var(--s2);font-size:var(--f15);font-weight:600;border-bottom:1px solid var(--rule2)}
+.jgroup>h2 span:last-child{font:500 var(--f13) var(--mono);color:var(--mute)}
+.jrow{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:0 var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--rule)}
+.jrow input,.jgroup>h2 input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--wing);cursor:pointer}.jrow input:disabled{cursor:default;opacity:.35}
+.jrow label{min-width:0;cursor:pointer}.jrow.off label{cursor:default}
+.jrow b{font-weight:560;overflow-wrap:anywhere}.jrow .use{font:500 var(--f13) var(--mono);text-align:right;white-space:nowrap}.jrow.off .use{color:var(--mute)}
+.jrow small{display:block;color:var(--mute);font-size:var(--f12)}.jrow .stop{color:var(--warn)}
+.jrow .chip{margin-left:var(--s2);vertical-align:1px}
+.jrow .ad{display:block;margin-top:var(--s2);padding-left:var(--s3);border-left:2px solid var(--lead);font-size:var(--f12);overflow-wrap:anywhere}.jrow .ad b{color:var(--lead);font-weight:600}
+.jrow .use button{display:block;margin-left:auto;padding:4px 0;border:0;background:none;color:var(--mute);font:400 var(--f12) var(--sans)}.jrow .use button:hover,.jrow .use button[aria-expanded=true]{color:var(--wing)}
+.jrow .more{grid-column:2/-1;font-size:var(--f12);color:var(--mute);margin-top:var(--s2)}.jmore>summary{cursor:pointer;color:var(--mute);width:max-content;max-width:100%}.jmore>summary:hover{color:var(--ink)}
+.jrow .more ul{margin:var(--s1) 0 0;padding-left:16px;overflow-wrap:anywhere}
+.jmore>summary{padding:var(--s3) 0;font-size:var(--f12)}
+.jbar{position:sticky;bottom:var(--s4);z-index:4;display:flex;align-items:center;gap:var(--s3) var(--s4);flex-wrap:wrap;margin-top:var(--s5);padding:var(--s3) var(--s4);border:1px solid var(--rule2);border-radius:var(--r3);background:var(--raise);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.jbar p{margin:0;flex:1 1 240px}.jbar p b{font-weight:620;font-variant-numeric:tabular-nums}.jbar small{display:block;color:var(--mute);font-size:var(--f12)}
+.jdid{list-style:none;margin:var(--s3) 0 0;padding:0}.jdid li{display:flex;justify-content:space-between;gap:var(--s4);padding:var(--s2) 0;border-top:1px solid var(--rule);font-size:var(--f12);color:var(--mute)}.jdid b{color:var(--ink);font-weight:520}.jdid .no{color:var(--warn)}.jdid span{overflow-wrap:anywhere}
+.jheld{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--s2) var(--s4);align-items:center;padding:var(--s3) 0;border-bottom:1px solid var(--rule)}
+.jheld b{font-weight:560;overflow-wrap:anywhere}.jheld small{display:block;color:var(--mute);font-size:var(--f12);overflow-wrap:anywhere}.jheld .use{font:500 var(--f13) var(--mono)}.jheld .row{gap:var(--s2)}
+@media (max-width:640px){.jhead img{display:none}.jgo{width:100%;align-items:stretch}.jrow .chip{display:flex;width:max-content;margin:2px 0}.jgo .btn{justify-content:center}.jfree .to{display:block;margin:var(--s1) 0 0}.jclaude .btn{flex:1;justify-content:center;height:40px}.jbar{bottom:var(--s2)}.jbar .btn{flex:1;justify-content:center}.jheld{grid-template-columns:minmax(0,1fr) auto}.jheld .row{grid-column:1/-1}.jheld .btn{flex:1;justify-content:center;height:40px}#jtabs .seg{display:flex}#jtabs .seg button{flex:1;padding:0 4px;white-space:nowrap}.jrow input,.jgroup>h2 input{width:20px;height:20px}}
+/* ---------- storage: the user's own job folders, a tab of Jettison ---------- */
+#storage{max-width:980px}
+.sthero{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,320px);gap:var(--s4) var(--s6);align-items:center}
+.stfree{font:720 var(--f40)/1.05 var(--display);letter-spacing:-.03em;margin:0;font-variant-numeric:tabular-nums}
+.stfree small{font:500 var(--f15) var(--sans);letter-spacing:0;color:var(--mute);margin-left:6px}
+.stsay{margin:var(--s2) 0 0;color:var(--mute);font-size:var(--f13)}
+.sthero .lbtns{margin-top:var(--s4)}
+.stchart svg{display:block;width:100%;height:72px;overflow:visible}
+.stchart p{display:flex;justify-content:space-between;margin:var(--s2) 0 0;color:var(--mute);font-size:var(--f12)}
+.stdrives{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);padding-top:var(--s4);border-top:1px solid var(--rule);color:var(--mute);font-size:var(--f12);font-variant-numeric:tabular-nums}
+.stdrives b{color:var(--ink);font-weight:560}.stdrives .low{color:var(--warn)}
+.stlast{margin:var(--s4) 0 0}.stlast ul{margin:4px 0 0;padding-left:18px;color:var(--mute)}
+.stask{padding:var(--s4) var(--s5)}.stask+.stask{margin-top:var(--s3)}
+.stask h3{margin:0;font-size:var(--f15);font-weight:600;overflow-wrap:anywhere}
+.stask .m{margin:2px 0 0;color:var(--mute);font-size:var(--f12)}
+.stask .q{margin:var(--s3) 0 0;font-size:var(--f13)}
+.stask details{margin-top:var(--s3);font-size:var(--f12);color:var(--mute)}.stask summary{cursor:pointer;color:var(--wing);width:max-content}
+.stask details ul{margin:var(--s2) 0 0;padding-left:18px;overflow-wrap:anywhere}
+.stask .seg{margin-top:var(--s3)}.stask .seg button{height:32px}
+.stask .seg button[aria-pressed=true]{background:var(--wing);color:#062027}.stask .seg button.del[aria-pressed=true]{background:var(--bad);color:#2b0505}
+.stdo{display:flex;align-items:center;gap:var(--s3) var(--s4);flex-wrap:wrap;margin-top:var(--s4)}
+.stdo p{margin:0;flex:1 1 260px;color:var(--mute);font-size:var(--f13)}
+.stdo .btn{height:40px;padding:0 var(--s4);font-size:var(--f13)}
+.strows{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.strows li{display:grid;grid-template-columns:minmax(0,1fr) 84px 92px;gap:2px var(--s4);align-items:center;padding:var(--s3) 0;border-bottom:1px solid var(--rule)}
+.strows b{font-weight:560;overflow-wrap:anywhere}.strows small{display:block;color:var(--mute);font-size:var(--f12);overflow-wrap:anywhere}
+.strows .use{text-align:right;font:500 var(--f13) var(--mono)}
+.strows .btn{justify-content:center}.strows .no{color:var(--mute);font-size:var(--f12);text-align:right}
+@media (max-width:640px){.sthero{grid-template-columns:1fr}.stask .seg{display:flex;flex:1 1 100%}.stask .seg button{flex:1;padding:0 6px;white-space:nowrap}.stdo .btn{flex:1;justify-content:center}.strows li{grid-template-columns:minmax(0,1fr) auto}.strows .use{grid-column:2;grid-row:1}.strows .btn,.strows .no{grid-column:1/-1;justify-self:start;text-align:left}.strows li>span:empty{display:none}}
+@media (max-width:640px){.lbtns{width:100%}.lbtns .btn{flex:1;justify-content:center}.lparts li{grid-template-columns:8px minmax(0,1fr) auto}.lparts .use{grid-column:2;grid-row:2;text-align:left}.lparts .btn{grid-column:3;grid-row:1/3}}
 @media (max-width:860px){
   .app{grid-template-columns:1fr}
   .rail{position:fixed;inset:0 auto 0 0;width:260px;z-index:25;transform:translateX(-102%);transition:transform .22s var(--ease);background:var(--panel)}
@@ -485,7 +574,7 @@ pre.out{margin:0;padding:var(--s3);background:var(--sky);border:1px solid var(--
   <nav class="rail" id="rail" aria-label="Pages">
     <div class="brand">
       <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#logo"/></svg>
-      <div><b>Wingman</b><small id="ver">v2</small><small>by Cyphrys</small></div>
+      <div><b>Wingman</b><small id="ver">v2</small></div>
     </div>
     <a class="newm" href="#mission" data-cmd="new-mission"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>New mission<kbd>N</kbd></a>
     <a class="nav" href="#mission" data-v="mission"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h9M4 6h16M4 18h6"/><path d="m16 15 3 3 3-3M19 10v8"/></svg>Mission<kbd>G M</kbd></a>
@@ -499,6 +588,8 @@ pre.out{margin:0;padding:var(--s3);background:var(--sky);border:1px solid var(--
     <a class="nav" href="#routing" data-v="routing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h6l4 6-4 6H4M14 12h6M17 9l3 3-3 3"/></svg>Routing<kbd>G R</kbd></a>
     <a class="nav" href="#inspector" data-v="inspector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11l2 2 3.5-4"/></svg>Inspector<span class="n" id="nBench"></span><kbd>G I</kbd></a>
     <a class="nav" href="#chats" data-v="chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="16" cy="12" r="3"/></svg>Chats<span class="n" id="nChats"></span><kbd>G C</kbd></a>
+    <a class="nav" href="#local" data-v="local" id="navLocal" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v8"/><path d="M6.8 6.8a7.5 7.5 0 1 0 10.4 0"/></svg>Local AI<span class="n" id="nLocal"></span><kbd>G L</kbd></a>
+    <a class="nav" href="#jettison" data-v="jettison" id="navJettison" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m12 3 7 11-7-2.6L5 14z"/><path d="M5.5 18.2h3M10.5 19.8h3M15.5 18.2h3"/></svg>Jettison<span class="n" id="nJettison"></span><kbd>G T</kbd></a>
     <div class="railsub">Recent</div>
     <div class="recent" id="recent"></div>
     <div class="rail-foot">
@@ -506,6 +597,7 @@ pre.out{margin:0;padding:var(--s3);background:var(--sky);border:1px solid var(--
       <div class="gauge"><span>API today</span><span id="gUsd">$0 / $0</span><div class="bar"><i id="bUsd"></i></div></div>
       <div class="row" style="gap:8px;margin-top:4px"><span class="dot" id="live"></span><span class="mute" id="brokerTxt">Connecting…</span></div>
       <button class="btn ghost" style="justify-content:flex-start;padding:0 2px" data-cmd="keys">Keyboard shortcuts <kbd class="mono dim" style="margin-left:auto">?</kbd></button>
+      <a class="credit" href="https://github.com/cyphrys" target="_blank" rel="noopener" aria-label="Made by Cyphrys. Open github.com/cyphrys"><img src="/icons/cyphrys.webp" width="34" height="34" alt=""><span><b>Cyphrys</b><small>Made Wingman</small></span><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
     </div>
   </nav>
 
@@ -656,6 +748,13 @@ pre.out{margin:0;padding:var(--s3);background:var(--sky);border:1px solid var(--
       </div>
     </section>
 
+    <!-- LOCAL AI -->
+    <section class="page" id="v-local" hidden><div id="localApps" aria-live="polite"></div></section>
+
+    <!-- JETTISON -->
+    <section class="page" id="v-jettison" hidden><p class="sr-only" id="stLive" aria-live="polite" style="top:0"></p><p class="sr-only" id="jtLive" aria-live="polite" style="top:0"></p>
+      <div id="jtabs"></div><div id="jetBox"></div><div id="storage" hidden></div></section>
+
     <!-- ROUTING -->
     <section class="page" id="v-routing" hidden>
       <div class="mnews" id="modelNews" aria-live="polite"></div>
@@ -720,6 +819,7 @@ pre.out{margin:0;padding:var(--s3);background:var(--sky);border:1px solid var(--
 <script>
 'use strict';
 const TOKEN = '__WINGMAN_TOKEN__';
+const FROM_LINK = '__WINGMAN_FROM__' === 'link';
 const SESSION = 'app';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -743,6 +843,8 @@ const VIEWS = {
   providers: ['Providers', 'Where the models come from'],
   routing: ['Routing', 'Which model does the important work and which does the rest'],
   inspector: ['Inspector', 'How much each model can be trusted, per kind of task'],
+  local: ['Local AI', 'Start and fully stop the AI that runs on this computer'],
+  jettison: ['Jettison', 'Drop the junk that fills drive C. Your chats and files stay.'],
   chats: ['Chats', 'Switch Wingman on or off per Claude chat'],
 };
 
@@ -753,7 +855,8 @@ let CHATS = [], PRESETS = {}, view = 'deck', jFilter = 'all', cFilter = 'all', o
 async function api(method, p, body) {
   const r = await fetch(p, { method, cache: 'no-store', headers: { 'x-wingman-token': TOKEN, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status);
+  if (r.status === 403 && j.error === 'bad token' && Date.now() - (+sessionStorage.getItem('wm.fresh') || 0) > 15e3) { sessionStorage.setItem('wm.fresh', Date.now()); location.reload(); }   // Wingman restarted: this page still has the old key
+  if (!r.ok) throw Object.assign(new Error(j.error || 'HTTP ' + r.status), { status: r.status });
   return j;
 }
 function toast(msg, err) { const el = $('#toast'); el.textContent = msg; el.classList.toggle('err', !!err); el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), err ? 5200 : 2800); }
@@ -761,8 +864,11 @@ const remember = (k, v) => { try { if (v === undefined) return localStorage.getI
 
 // ---------- navigation ----------
 function go(v, push = true) {
+  let [v0, act] = String(v).split('/');        // #jettison/scan: a desktop shortcut opens the page and starts the scan (#storage/check is its old name)
+  if (v0 === 'storage') { v0 = v = 'jettison'; if (act) act = 'scan'; }
+  if (act !== undefined) { v = v0; history.replaceState(null, '', '#' + v); if (v === 'jettison' && act === 'scan') { if (FROM_LINK) toast('Press Scan C: to start.'); else jetScan(); } }
   if (!VIEWS[v]) v = 'mission';
-  view = v;
+  view = v; jSure = '';
   for (const id of Object.keys(VIEWS)) $('#v-' + id).hidden = id !== v;
   for (const a of $$('.nav[data-v]')) { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
   $('#title').textContent = VIEWS[v][0]; $('#subtitle').textContent = VIEWS[v][1];
@@ -772,6 +878,8 @@ function go(v, push = true) {
   $('#main').scrollTop = 0;
   if (v === 'providers') loadProviders();
   if (v === 'chats') loadChats();
+  if (v === 'local') loadLocal();
+  if (v === 'jettison') { renderJettison(); loadJettison(); loadStorage(); }
   if (v === 'mission') setTimeout(() => { if (!matchMedia('(pointer:coarse)').matches) $('#mTask').focus({ preventScroll: true }); }, 30);
   if (v === 'git' && $('#repo').value && !$('#gitOut').dataset.loaded) gitView('status');
   render();
@@ -787,10 +895,236 @@ async function load() {
 function setLive(on) { $('#live').className = 'dot ' + (on ? 'on' : 'bad'); $('#brokerTxt').textContent = on ? 'Broker on port ' + location.port : 'Broker not reachable'; }
 async function loadChats() { try { CHATS = (await (await fetch('/api/chats', { cache: 'no-store' })).json()).chats || []; } catch { /* keep */ } renderChats(); renderCounts(); }
 async function loadProviders() { try { const r = await api('GET', '/api/providers'); S.providers = r.providers; PRESETS = r.presets; } catch (e) { toast(e.message, true); } renderProviders(); fillStatic(); }
+// ---------- local AI ----------
+let LOCAL = { apps: [], error: null }, localAt = 0;
+const LSTATE = { on: 'Running', off: 'Off', background: 'Still in the background', partial: 'Partly running' };
+const gb = (b) => b >= 2 ** 30 ? (b / 2 ** 30).toFixed(1) + ' GB' : Math.round(b / 2 ** 20) + ' MB';
+function setLocal(d) { LOCAL = { apps: d.apps || [], error: d.error || null }; localAt = Date.now(); renderLocal(); }
+async function loadLocal() { try { setLocal(await api('GET', '/api/local')); } catch (e) { setLocal({ apps: LOCAL.apps, error: e.message }); } }
+async function localDo(id, action, part) {
+  try { await api('POST', `/api/local/${id}/${action}`, part ? { part } : {}); } catch (e) { toast(e.message, true); }
+}
+function renderLocal() {
+  const { apps, error } = LOCAL;
+  $('#navLocal').hidden = !apps.length && !error;
+  $('#nLocal').textContent = apps.some((a) => a.op) ? '…' : apps.some((a) => a.state !== 'off') ? 'on' : '';
+  if (view !== 'local') return;
+  const act = document.activeElement?.closest?.('#localApps [data-local]')?.dataset.local;
+  const html = (error ? `<div class="alert bad"><span>${esc(error)}</span></div>` : '') + (apps.map((a) => {
+    const busy = a.op ? 'disabled' : '', ram = a.parts.reduce((n, p) => n + p.ram, 0), vram = a.parts.reduce((n, p) => n + p.vram, 0);
+    const btn = (action, label, cls, part) => `<button class="btn ${cls}" data-local="${esc(a.id)}|${action}|${part ? esc(part) : ''}" ${busy}>${label}</button>`;
+    return `<section class="panel lapp"><div class="lhead"><div><h2>${esc(a.name)}</h2><p>${esc(a.op ? a.op.text : a.about)}</p></div>
+      <div class="lbtns">${a.state === 'on' ? '' : btn('start', 'Start', 'pri')}${a.state === 'off' ? '' : btn('stop', 'Stop everything', '')}</div></div>
+      ${a.error ? `<div class="alert bad" role="alert"><span>${esc(a.error)}</span></div>` : ''}
+      <ul class="lparts">${a.parts.map((p) => `<li><span class="dot ${p.state === 'on' ? 'on' : p.state === 'off' ? '' : 'half'}"></span><div><b>${esc(p.name)}</b><small>${a.op?.part === p.id ? esc(a.op.text) : (p.state === 'background' && !p.gui ? 'Not answering' : LSTATE[p.state]) + (p.about ? ' · ' + esc(p.about) : '')}</small></div>
+        <div class="use">${p.processes ? `${gb(p.ram)} memory${p.vram ? `<br>${gb(p.vram)} graphics` : ''}` : ''}</div>${p.state === 'off' || p.gui && p.state === 'background' && a.op?.action !== 'stop' ? btn('start', p.state === 'off' ? 'Start' : 'Open', '', p.id) : btn('stop', 'Stop', '', p.id)}</li>`).join('')}</ul>
+      <p class="lnote">${a.state === 'off' ? 'Fully off. It uses no memory, graphics or processor.' : `Using ${gb(ram)} of memory${vram ? ` and ${gb(vram)} of graphics memory` : ''}. It keeps running when you close Wingman, until you press Stop.`}</p></section>`;
+  }).join('') || (error ? '' : '<div class="empty"><b>No local AI set up</b>Describe your apps in local-apps.json in the Wingman data folder. The README shows an example.</div>'));
+  const box = $('#localApps');
+  if (box.dataset.html !== html) { box.dataset.html = html; box.innerHTML = html; if (act) box.querySelector(`[data-local="${CSS.escape(act)}"]`)?.focus(); }
+}
+$('#localApps').addEventListener('click', (e) => { const b = e.target.closest('[data-local]'); if (b) { const [id, action, part] = b.dataset.local.split('|'); localDo(id, action, part); } });
+setInterval(() => { if (document.visibilityState === 'visible' && Date.now() - localAt > (view === 'local' ? 6e3 : 60e3) && (view === 'local' || LOCAL.apps.length)) loadLocal(); }, 3000);
+
+// ---------- storage ----------
+let STO = { enabled: false }, stPick = {}, stSure = '';
+function setStorage(d) {
+  STO = d; const open = new Set((d.check?.ask || []).map((i) => i.path));
+  for (const p of Object.keys(stPick)) if (!open.has(p)) delete stPick[p];
+  $('#stLive').textContent = d.op ? d.op.text : d.error || ''; renderStorage();
+}
+async function loadStorage() { try { setStorage(await api('GET', '/api/storage')); } catch (e) { if (e.status !== 404 && view === 'jettison') toast(e.message, true); } }
+async function storageDo(verb, input) { stSure = ''; try { await api('POST', '/api/storage/' + verb, input || {}); } catch (e) { toast(e.message, true); } }
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const day = (s) => new Date(s + 'T12:00').toLocaleDateString([], { day: 'numeric', month: 'short' });
+const stAgo = (ms) => ago(ms).replace(' d ago', ' days ago').replace(/^1 days/, '1 day');
+function stChart(h) {
+  if (!h || h.length < 3) return '';
+  const t = h.map((x) => +new Date(x.day)), lo = Math.min(...h.map((x) => x.gb)) * .9, hi = Math.max(...h.map((x) => x.gb)), W = 320, H = 72;
+  const pt = h.map((x, i) => [(t[i] - t[0]) / (t.at(-1) - t[0]) * W, H - (x.gb - lo) / (hi - lo || 1) * (H - 6) - 2]), line = pt.map((p) => p.map((n) => n.toFixed(1)).join(',')).join(' L');
+  const low = h.reduce((a, b) => (b.gb < a.gb ? b : a)), best = h.reduce((a, b) => (b.gb > a.gb ? b : a));
+  return `<div class="stchart"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Free space on C: since ${day(h[0].day)}: lowest ${Math.round(low.gb)} GB on ${day(low.day)}, highest ${Math.round(best.gb)} GB on ${day(best.day)}"><path d="M${line} L${W},${H} L0,${H}Z" fill="var(--wing-soft)"/><path d="M${line}" fill="none" stroke="var(--wing)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
+    <p><span>${day(h[0].day)}</span><span>lowest ${Math.round(low.gb)}, highest ${Math.round(best.gb)} GB free</span><span>today</span></p></div>`;
+}
+function stAsk(i, busy) {
+  const n = Object.values(i.unsaved || {}).reduce((a, b) => a + b, 0), pick = stPick[i.path], report = i.mode !== 'clean', name = i.path.split('\\').pop();
+  const opt = (k, label) => `<button class="${k === 'delete' ? 'del' : ''}" data-st="pick|${k}" data-path="${esc(i.path)}" aria-pressed="${pick === k}">${label}</button>`;
+  const files = (i.examples || []).map((e) => e.replace(/ \([^()]*\)$/, '').split('\\').pop());
+  const scratch = i.what === 'old chat scratch', title = i.chat?.title ? (scratch ? 'Scratch files of: ' : '') + i.chat.title : (scratch ? `Scratch files of an old ${i.client === '_Other AI work' ? 'chat' : i.client + ' chat'}` : name);
+  return `<article class="panel stask"><h3>${esc(title)}</h3>
+    <p class="m">${i.client !== '_Other AI work' ? esc(i.client) + ' · ' : ''}${i.gb < .01 ? 'under 10 MB' : i.gb + ' GB'} · last used ${i.last === '-' ? 'unknown' : day(i.last)} · ${n ? plural(n, 'file') + ' not on G:' : 'everything is on G:'}</p>
+    ${files.length ? `<p class="m">${esc(files.slice(0, 4).join(', '))}${n > 4 ? ` and ${n - 4} more` : ''}</p>` : ''}
+    ${i.todo ? `<p class="q"><b>Left to do:</b> ${esc(i.todo)}</p>` : ''}
+    <p class="q">${esc(i.suggest?.[1] || '')}${i.suggest?.[0] ? ` <span class="mute">Suggested: ${{ save: 'Save to G:', keep: 'Keep', delete: 'Delete' }[i.suggest[0]]}.</span>` : ''}</p>
+    <details data-key="${esc(i.path)}"><summary>Show files${i.chat ? ' and chat' : ''}</summary><ul>${(i.examples || []).map((e) => `<li>${esc(e)}</li>`).join('')}${n > (i.examples || []).length ? `<li>and ${n - i.examples.length} more</li>` : ''}</ul>
+      ${i.chat ? `<p>You asked: ${esc((i.chat.asked || []).join(' | '))}</p><p>The chat ended with: ${esc(i.chat.said)}</p>` : ''}<p class="mono">${esc(i.path)}</p></details>
+    <div class="row"><div class="seg" role="group" aria-label="What to do with ${esc(title)}">${opt('save', report ? 'Copy to G:' : 'Save to G:')}${opt('keep', 'Keep on C:')}${report ? '' : opt('delete', 'Delete')}</div>
+      <button class="btn ghost" style="margin-top:var(--s3)" data-st="open" data-path="${esc(i.path)}">Open folder</button><button class="btn ghost" style="margin-top:var(--s3)" data-st="ask" data-path="${esc(i.path)}" ${busy}>Ask Claude</button></div></article>`;
+}
+function renderStorage() {
+  const { op, error, check, installs, grew, last, drives = [], history: hist } = STO, asks = check?.ask || [], busy = op ? 'disabled' : '';
+  jetTabs();
+  if (view !== 'jettison' || jetTab() !== 'jobs' || !STO.enabled) return;
+  const c = drives.find((d) => d.d === 'C'), picks = Object.values(stPick), del = picks.filter((x) => x === 'delete').length, safe = check?.safe || [], safeGb = safe.reduce((n, x) => n + x.gb, 0);
+  const row = (name, note, size, end) => `<li><div><b>${name}</b>${note ? `<small>${note}</small>` : ''}</div><span class="use">${size}</span>${end || '<span></span>'}</li>`;
+  const act = (verb, id, label, sure) => stSure === verb + id ? `<button class="btn pri" data-st="${verb}|${esc(id)}|yes" ${busy}>${sure}</button>` : `<button class="btn" data-st="${verb}|${esc(id)}" ${busy}>${label}</button>`;
+  const words = [picks.filter((x) => x === 'save').length && `saves ${plural(picks.filter((x) => x === 'save').length, 'folder')} to G:`, del && `deletes ${plural(del, 'folder')}`, safe.length && `clears ${safeGb >= .1 ? safeGb.toFixed(1) + ' GB of' : 'a few'} safe leftovers`].filter(Boolean);
+  const html = `<section class="panel"><div class="sthero"><div>
+      <p class="stfree">${c ? Math.round(c.free / 2 ** 30) : '–'} GB<small>free on C:</small></p>
+      <p class="stsay">${op ? esc(op.text) + '…' : check ? `Checked ${stAgo(check.at)}.${asks.length ? ` ${plural(asks.length, 'folder')} ${asks.length === 1 ? 'needs' : 'need'} your decision.` : ' Nothing is waiting for you.'}` : 'Not checked from Wingman yet.'}</p>
+      <div class="lbtns"><button class="btn pri" data-st="check" ${busy}>${op?.verb === 'check' ? 'Checking' : 'Check job folders'}</button></div></div>${stChart(hist)}
+      ${drives.length > 1 ? `<div class="stdrives">${drives.filter((d) => d.d !== 'C').map((d) => `<span class="${d.free / d.total < .15 ? 'low' : ''}"><b>${d.d}:</b> ${Math.round(d.free / 2 ** 30)} GB free${d.free / d.total < .15 ? ', nearly full' : ''}</span>`).join('')}</div>` : ''}</div>
+      ${error ? `<div class="alert bad" role="alert" style="margin-top:var(--s4)"><span>${esc(error)}</span></div>` : ''}
+      ${last && !op ? `<details class="stlast mute" data-key="last"><summary>Last clean, ${stAgo(last.at)}: ${last.freed >= .01 ? 'freed ' + last.freed + ' GB' : 'nothing big to free'}${last.did?.some((d) => !d.ok) || last.skipped?.length ? ', some skipped' : ''}</summary><ul>${[...(last.did || []).map((d) => `${d.path.split('\\').pop()}: ${d.text}`), ...(last.done || []).filter((d) => !/user chose/.test(d.text)).map((d) => `${d.text}, ${d.gb} GB`), ...(last.skipped || []).map((s) => 'Skipped: ' + s)].map((x) => `<li>${esc(x)}</li>`).join('') || '<li>There was nothing to clean.</li>'}</ul></details>` : ''}</section>
+    ${asks.length || safe.length ? `<section class="section"><h2>${asks.length ? 'Your decision' : 'Ready to clean'}<span class="hint">${asks.length ? 'These hold files that are only on C:' : ''}</span></h2>${asks.map((i) => stAsk(i, busy)).join('')}
+      <div class="panel tight stdo" ${asks.length ? '' : 'style="margin-top:0"'}><p>${words.length ? 'This ' + words.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' : 'Choose for each folder, or leave it for the next check.'}${asks.length > picks.length && words.length ? ' Folders without a choice stay.' : ''}</p>
+        ${stSure === 'apply' ? `<button class="btn ghost" data-st="no">Cancel</button><button class="btn danger" data-st="apply|yes" ${busy}>Yes, delete ${plural(del, 'folder')} for good</button>` : `<button class="btn pri" data-st="apply" ${busy || (words.length || picks.length ? '' : 'disabled')}>Clean now</button>`}</div>
+      ${safe.length ? `<details class="stlast mute" data-key="safe"><summary>What counts as safe</summary><ul>${safe.map((s) => `<li>${esc(s.name)}: ${esc(s.why)}${s.gb ? `, ${s.gb} GB` : ''}</li>`).join('')}</ul></details>` : ''}</section>` : ''}
+    ${installs?.length ? `<section class="section"><h2>AI tools installed on C:<span class="hint">Moving one to E: leaves a link, so it keeps working.</span></h2><ul class="strows">${installs.map((x) => row(esc(x.name), esc(x.path), gb(x.bytes), !x.may ? '<span class="no">stays on C:</span>' : op?.verb === 'move' && op.id === x.id ? '<span class="no">Moving…</span>' : act('move', x.id, 'Move to E:', 'Move it?'))).join('')}</ul></section>` : ''}
+    ${grew ? `<section class="section"><h2>What grew on C:${grew.since ? `<span class="hint">since ${day(grew.since)}, when ${Math.round(grew.then)} GB was free</span>` : ''}</h2>${grew.rows.length ? `<ul class="strows">${grew.rows.map((x) => row(esc(x.name || x.path), `${x.name ? esc(x.path) + ', ' : ''}now ${gb(x.now)}`, '+' + gb(x.bytes))).join('')}</ul>` : `<p class="mute">${grew.since ? 'Nothing grew by more than 0.2 GB.' : 'Growth shows once there are two checks on different days.'}</p>`}</section>` : ''}`;
+  const box = $('#storage'); if (box.dataset.html === html) return;
+  const opened = new Set($$('details[open]', box).map((d) => d.dataset.key)), f = document.activeElement?.closest?.('#storage [data-st]'), key = f && [f.dataset.st.replace('|yes', ''), f.dataset.path];
+  box.dataset.html = html; box.innerHTML = html;
+  for (const d of $$('details', box)) d.open = opened.has(d.dataset.key);
+  if (key) $$('[data-st]', box).find((b) => b.dataset.st.replace('|yes', '') === key[0] && b.dataset.path === key[1])?.focus({ preventScroll: true });
+}
+$('#storage').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-st]'); if (!b) return;
+  const [verb, id, yes] = b.dataset.st.split('|'), p = b.dataset.path;
+  if (verb === 'check') return storageDo('check');
+  if (verb === 'open') return storageDo('open', { path: p });
+  if (verb === 'ask') { storageDo('ask', { path: p }); return toast('Opening Claude. Press Send there.'); }
+  if (verb === 'pick') { if (stPick[p] === id) delete stPick[p]; else stPick[p] = id; stSure = ''; }
+  else if (verb === 'no') stSure = '';
+  else if (verb === 'apply') { if (id !== 'yes' && Object.values(stPick).includes('delete')) stSure = 'apply'; else return storageDo('apply', { choices: Object.entries(stPick).map(([path, x]) => ({ path, do: x })) }); }
+  else if (yes) return storageDo(verb, { id });
+  else stSure = verb + id;
+  renderStorage();
+});
+
+// ---------- jettison ----------
+let JET = { enabled: false, first: true }, jTab = 'clean', jTicks = new Set(), jFor = '', jSure = '', jSureAt = 0;
+const jOpen = new Set();
+const JGROUPS = { ai: 'AI apps', build: 'Build tools', app: 'Other apps', adobe: 'Adobe', windows: 'Windows', downloads: 'Downloads' }, JSMALL = 20 * 2 ** 20;
+const JVERDICT = { clear: 'Clear it', keep: 'Keep it', you: 'Your call' };
+/** The tab on screen: the user's choice, unless only one half is there. */
+const jetTab = () => !JET.enabled ? (STO.enabled && !JET.first ? 'jobs' : 'clean') : jTab === 'jobs' && !STO.enabled ? 'clean' : jTab;
+const jetOn = () => JET.enabled || STO.enabled;
+const jsize = (b) => b >= 1e9 ? (b / 2 ** 30).toFixed(1) + ' GB' : b >= 2 ** 20 ? Math.round(b / 2 ** 20) + ' MB' : b ? 'under 1 MB' : '0 MB';
+const jcan = (i) => i.kind !== 'info' && !i.busy;
+let jWait = 0;
+function setJettison(d) {
+  JET = d; clearTimeout(jWait); if (d.waiting) jWait = setTimeout(loadJettison, Math.max(1e3, d.asked.at + 601e3 - Date.now()));   // Claude never answered: stop waiting
+  const id = d.scan?.id || '';
+  if (id !== jFor) { jFor = id; jSure = ''; jTicks = new Set((d.scan?.items || []).filter((i) => i.tick && jcan(i)).map((i) => i.id)); }
+  if (d.op) jSure = '';
+  const say = d.op ? d.op.text : d.error || ''; if ($('#jtLive').textContent !== say) $('#jtLive').textContent = say;
+  renderJettison(); if (jetTab() === 'jobs') renderStorage();
+}
+async function loadJettison() {
+  let d; try { d = await api('GET', '/api/jettison'); } catch (e) { if (e.status !== 404) { if (view === 'jettison') toast(e.message, true); return; } d = { enabled: false, old: true }; }   // only 404 means "not there"; ticks survive a hiccup
+  setJettison(d);
+}
+async function jetDo(verb, input) { jSure = ''; try { await api('POST', '/api/jettison/' + verb, input || {}); } catch (e) { toast(e.message, true); } }
+/** One click, straight to Claude: it scans and judges. The user's own folder check runs beside it when there is one. */
+function jetScan() { jTab = 'clean'; api('POST', '/api/storage/check', {}).catch(() => { /* none set up, or already at it */ }); return jetDo('start'); }
+/** What Claude is doing with this scan, in the user's words. */
+function jetClaude(best, same, sum) {
+  const { advice, asked, waiting, op, scan: s } = JET, chat = asked?.chat ? '<button class="btn ghost" data-jet="open-chat">Open the chat</button>' : '', alone = op ? '' : '<button class="btn ghost" data-jet="plain">List without Claude</button>', box = (t, small, btns) => `<section class="panel tight jclaude"><p>${t}<small>${small}</small></p>${btns}</section>`;
+  if (waiting) {
+    if (asked.how === 'starting') return box('Starting Claude…', 'It opens a chat of its own for this scan.', '');
+    if (s && s.at >= asked.at) return box('Claude is judging the list.', 'Its verdicts appear here by themselves. You can already choose.', chat);
+    return asked.how === 'send' ? box('Press Send in the chat that opened.', 'Claude then scans drive C and judges what it finds.', alone) : box('Claude is on it.', 'It scans drive C first, then judges every item.', chat + alone);
+  }
+  if (advice) return box(esc(advice.summary || 'Claude looked at every item.'), `Claude, ${stAgo(advice.at)}. ${best.length ? `It would clear ${plural(best.length, 'item')}, ${jsize(sum(best))}.` : 'It would clear nothing that is free right now.'}`, (best.length && !same ? '<button class="btn lead" data-jet="best">Choose these</button>' : '') + chat);
+  return asked && !asked.done && !s ? box('Claude did not answer.', 'Scan again, or get the list without it.', chat + alone) : s && JET.claude && !op ? box('Claude has not judged this list.', 'You can choose yourself, or scan again with Claude.', '') : '';
+}
+function jetTabs() {
+  const asks = STO.check?.ask?.length || 0, held = JET.held?.length || 0;
+  $('#navJettison').hidden = !jetOn(); $('#nJettison').textContent = JET.op || STO.op ? '…' : asks || '';
+  const tab = (k, t, n) => `<button data-jt="${k}" aria-pressed="${jetTab() === k}">${t}${n ? `<i>${n}</i>` : ''}</button>`;
+  const html = JET.enabled ? `<div class="seg" role="group" aria-label="Parts of Jettison">${tab('clean', 'Clean up')}${tab('held', 'Held files', held)}${STO.enabled ? tab('jobs', 'Job folders', asks) : ''}</div>` : '';
+  const box = $('#jtabs'); if (box.dataset.html !== html) { const f = document.activeElement?.closest?.('#jtabs [data-jt]')?.dataset.jt; box.dataset.html = html; box.innerHTML = html; if (f) box.querySelector(`[data-jt="${f}"]`)?.focus(); }
+  $('#jetBox').hidden = jetTab() === 'jobs'; $('#storage').hidden = jetTab() !== 'jobs';
+}
+function jetRow(i, busy) {
+  const a = JET.advice?.items?.[i.id], off = !jcan(i), used = i.last ? 'last used ' + stAgo(i.last) : '';
+  const facts = [`${i.files.toLocaleString('en')} file${i.files === 1 ? '' : 's'}`, used, i.leftAlone ? `${i.leftAlone} locked or linked, left alone` : '', i.partly ? 'partly unreadable' : ''].filter(Boolean).join(', ');
+  return `<div class="jrow ${off ? 'off' : ''}"><input type="checkbox" id="jt-${esc(i.id)}" data-tick="${esc(i.id)}" ${jTicks.has(i.id) ? 'checked' : ''} ${off || busy ? 'disabled' : ''} ${i.kind === 'info' ? 'hidden' : ''}>${i.kind === 'info' ? '<span></span>' : ''}
+    <label for="jt-${esc(i.id)}"><b>${esc(i.name)}</b>${i.kind === 'files' ? `<span class="chip">held ${plural(JET.days, 'day')}</span>` : ''}<small>${esc(i.note)}</small>${i.busy && !i.note.includes(i.busy) ? `<small class="stop">${esc(i.busy[0].toUpperCase() + i.busy.slice(1))}. Stays for now.</small>` : ''}${a ? `<span class="ad"><b>${i.kind === 'info' ? 'Claude' : JVERDICT[a.verdict]}</b> ${esc(a.why)}</span>` : ''}</label>
+    <span class="use">${jsize(i.bytes)}${i.examples?.length ? `<button data-jet="open|${esc(i.id)}" aria-expanded="${jOpen.has(i.id)}" aria-label="Details of ${esc(i.name)}">Details</button>` : ''}</span>${jOpen.has(i.id) ? `<div class="more">${esc(facts)}<ul>${i.examples.map((x) => `<li class="mono">${esc(x)}</li>`).join('')}${i.count > i.examples.length ? `<li>and ${i.count - i.examples.length} more</li>` : ''}</ul></div>` : ''}</div>`;
+}
+function jetGroup(k, items, busy) {
+  const sum = (l) => l.reduce((n, i) => n + i.bytes, 0), big = items.filter((i) => i.bytes >= JSMALL), small = items.filter((i) => i.bytes < JSMALL), can = items.filter(jcan), on = can.filter((i) => jTicks.has(i.id)).length;
+  const fold = small.length > 2, picked = small.filter((i) => jTicks.has(i.id)).length;
+  return `<section class="jgroup"><h2><input type="checkbox" data-group="${k}" aria-label="Choose all of ${JGROUPS[k]}" ${can.length && on === can.length ? 'checked' : ''} ${on && on < can.length ? 'data-some' : ''} ${busy || !can.length ? 'disabled' : ''}><span>${JGROUPS[k]}</span><span>${jsize(sum(items))}</span></h2>
+    ${(fold ? big : items).map((i) => jetRow(i, busy)).join('')}${fold ? `<details class="jmore" data-key="small-${k}"><summary>${big.length ? `${small.length} smaller ones` : plural(small.length, 'small one')}, ${jsize(sum(small))}${picked ? `, ${picked} chosen` : ''}</summary>${small.map((i) => jetRow(i, busy)).join('')}</details>` : ''}</section>`;
+}
+function jetHeld() {
+  const busy = JET.op ? 'disabled' : '', days = (h) => Math.max(0, Math.ceil((h.until - Date.now()) / 864e5));
+  return `<section class="panel"><p class="jsay" style="margin:0 0 var(--s3)">${JET.held?.length ? `Files you cleaned wait here for ${plural(JET.days, 'day')}. Restore puts them back where they were.` : `Nothing is held. Files you clean wait here for ${plural(JET.days, 'day')}, so you can take them back.`}</p>
+    ${(JET.held || []).map((h) => h.damaged ? `<div class="jheld"><div><b>A held folder that can't be read</b><small>Nothing in it is deleted. You find the files in ${esc(h.place)}</small></div></div>`
+      : `<div class="jheld"><div><b>${esc(h.name)}</b><small>${plural(days(h), 'day')} left${h.incomplete ? ', the copy was cut off and may not be whole' : ''}. From ${esc(h.examples[0] || '')}${h.count > 1 ? ` and ${h.count - 1} more` : ''}</small></div><span class="use">${jsize(h.bytes)}</span>
+      <div class="row">${jSure === h.id ? `<button class="btn ghost" data-jet="no">Cancel</button><button class="btn danger" data-jet="discard|${esc(h.id)}" ${busy}>Delete for good</button>` : `<button class="btn" data-jet="restore|${esc(h.id)}" ${busy}>${JET.op?.id === h.id ? 'Working…' : 'Restore'}</button><button class="btn ghost" data-jet="sure|${esc(h.id)}" ${busy}>Delete now</button>`}</div></div>`).join('')}</section>`;
+}
+function jetClean() {
+  const { op, last, advice, asked, claude, waiting } = JET, s = waiting && JET.scan?.at < asked.at ? null : JET.scan, busy = !!op,   // a new scan is on its way: the old list steps aside
+    items = s?.items || [], can = items.filter(jcan), picks = can.filter((i) => jTicks.has(i.id)), sum = (l) => l.reduce((n, i) => n + i.bytes, 0);
+  const drive = s?.drive || last?.drive, chosen = sum(picks), rest = sum(items.filter((i) => i.kind !== 'info')) - chosen, old = s && Date.now() - s.at > 864e5, files = picks.filter((i) => i.kind === 'files'), now = chosen - (drive?.holdHere ? sum(files) : 0);   // files held on the same drive free nothing yet
+  const best = advice ? can.filter((i) => advice.items[i.id]?.verdict === 'clear') : [], same = best.length === picks.length && best.every((i) => jTicks.has(i.id));
+  const seg = (c, n) => `<i class="${c}" style="flex:${Math.max(0, n / drive.total * 1000).toFixed(2)} 0 0"></i>`;
+  const after = drive && now >= 5e7 && !busy ? `<span class="to">→ ${((drive.free + now) / 2 ** 30).toFixed(1)} GB</span>` : '';
+  const bad = last?.did?.filter((d) => !d.ok || d.skipped) || [], wait = drive?.holdHere && last ? last.did.filter((d) => d.held).reduce((n, d) => n + d.bytes, 0) : 0;
+  return `<section class="panel"><div class="jhead"><img src="/icons/jettison.svg" alt=""><div>
+      <p class="jfree">${drive ? (drive.free / 2 ** 30).toFixed(1) + ' GB' : 'Drive C'}${drive ? '<small>free on C:</small>' : ''}${after}</p>
+      <p class="jsay">${op ? esc(op.text) + '…' : old ? 'This list is older than a day. Scan again before you clean.' : s ? `Scanned ${stAgo(s.at)}. Nothing goes until you confirm.` : last ? `Last clean ${stAgo(last.at)}.` : waiting ? 'Nothing goes until you confirm.' : (claude ? 'Claude' : 'A scan') + ' finds caches, old temporary files and downloads. You choose what goes. Chats, sign-ins and settings are never on the list.'}</p></div>
+      <div class="jgo"><button class="btn ${s && !old ? '' : 'pri'}" data-jet="scan" ${busy || (waiting && asked.how !== 'send') ? 'disabled' : ''}>${op?.verb === 'scan' ? 'Scanning' : s ? 'Scan again' : claude ? 'Scan with Claude' : 'Scan C:'}</button></div></div>
+      ${s ? `<div class="jgauge" aria-hidden="true">${seg('use', drive.total - drive.free - chosen - rest)}${seg('may', rest)}${seg('go', chosen)}${seg('fre', drive.free)}</div>
+      <p class="jkey"><span class="use">In use ${jsize(drive.total - drive.free - chosen - rest)}</span><span class="may">Could go ${jsize(rest)}</span><span class="go">Chosen ${jsize(chosen)}</span><span class="fre">Free ${jsize(drive.free)}</span></p>` : ''}
+      ${JET.error ? `<div class="alert bad" role="alert" style="margin-top:var(--s4)"><span>${esc(JET.error)}</span></div>` : ''}</section>
+    ${jetClaude(best, same, sum)}
+    ${!s && last && !busy && !waiting ? `<section class="section"><h2>${last.bytes ? `Cleaned ${jsize(last.bytes)}` : 'Nothing was cleaned'}<span class="hint">${bad.length ? plural(bad.length, 'thing') + ' stayed, in full or in part' : 'everything you chose'}${wait ? `. ${jsize(wait)} of it is held on this drive and frees up later` : ''}</span></h2><ul class="jdid">${[...bad, ...last.did.filter((d) => !bad.includes(d))].map((d) => `<li><span><b>${esc(d.name)}</b> <span class="${d.ok ? '' : 'no'}">${esc(d.text)}</span></span><span class="mono nw">${d.bytes ? jsize(d.bytes) : ''}</span></li>`).join('')}</ul></section>` : ''}
+    ${Object.keys(JGROUPS).map((k) => [k, items.filter((i) => i.group === k && i.kind !== 'info')]).filter(([, l]) => l.length).sort((a, b) => sum(b[1]) - sum(a[1])).map(([k, l]) => jetGroup(k, l, busy)).join('')}
+    ${items.some((i) => i.kind === 'info') ? `<section class="jgroup"><h2><span></span><span>Only shown</span><span></span></h2>${items.filter((i) => i.kind === 'info').map((i) => jetRow(i, true)).join('')}</section>` : ''}
+    ${s && advice?.found?.length ? `<section class="jgroup"><h2><span></span><span>Also found by Claude</span><span></span></h2>${advice.found.map((f) => `<div class="jrow off"><span></span><label><b>${esc(f.name)}</b><small>${esc(f.why)}</small>${f.path ? `<small class="mono">${esc(f.path)}</small>` : ''}</label><span class="use">${f.gb ? jsize(f.gb * 2 ** 30) : ''}</span></div>`).join('')}<p class="jsay">Jettison doesn't clean these. Look at them yourself, or ask Claude in its chat.</p></section>` : ''}
+    ${s && !old ? `<div class="jbar"><p>${busy ? `<b>${esc(op.text)}</b>` : picks.length ? `<b>${plural(picks.length, 'item')} chosen, ${jsize(chosen)}</b>` : '<b>Nothing chosen</b>'}<small>${busy ? 'You can leave this page. It goes on.' : !picks.length ? 'Tick what may go.' : files.length === picks.length ? `Held for ${plural(JET.days, 'day')}, then deleted.` : files.length ? `Caches are deleted now. ${plural(files.length, 'item')} with files ${files.length === 1 ? 'is' : 'are'} held for ${plural(JET.days, 'day')}.` : 'Caches are deleted now. The apps make them again.'}</small></p>
+      ${busy ? '' : jSure === 'clean' ? `<button class="btn ghost" data-jet="no">Cancel</button><button class="btn pri" data-jet="clean">Yes, clean up ${jsize(chosen)}</button>` : `<button class="btn pri" data-jet="sure|clean" ${picks.length ? '' : 'disabled'}>Clean up${picks.length ? ' ' + jsize(chosen) : ''}</button>`}</div>` : ''}`;
+}
+function renderJettison() {
+  jetTabs(); if (view !== 'jettison' || jetTab() === 'jobs' || JET.first) return;
+  const html = !JET.enabled ? `<section class="panel"><p class="jsay" style="margin:0">${JET.old ? 'Restart Wingman to use Jettison.' : 'Jettison works on Windows only for now.'}</p></section>` : jetTab() === 'held' ? jetHeld() : jetClean(), box = $('#jetBox'); if (box.dataset.html === html) return;
+  const opened = new Set($$('details[open]', box).map((d) => d.dataset.key)), f = box.contains(document.activeElement) ? document.activeElement : null, key = f && (f.id ? '#' + CSS.escape(f.id) : f.dataset.jet ? `[data-jet="${CSS.escape(f.dataset.jet)}"]` : f.dataset.group ? `[data-group="${f.dataset.group}"]` : '');
+  box.dataset.html = html; box.innerHTML = html;
+  for (const d of $$('details', box)) d.open = opened.has(d.dataset.key);
+  for (const c of $$('[data-some]', box)) c.indeterminate = true;
+  if (key) (box.querySelector(key + ':not(:disabled)') || box.querySelector(jSure ? '[data-jet="no"]' : '.jbar .btn:not(:disabled)') || box.querySelector('.jgo .btn:not(:disabled)'))?.focus({ preventScroll: true });
+}
+$('#jtabs').addEventListener('click', (e) => { const b = e.target.closest('[data-jt]'); if (b) { jTab = b.dataset.jt; jSure = ''; renderJettison(); renderStorage(); } });
+$('#jetBox').addEventListener('change', (e) => {
+  const t = e.target, set = (id, on) => (on ? jTicks.add(id) : jTicks.delete(id));
+  if (t.dataset.tick) set(t.dataset.tick, t.checked);
+  else if (t.dataset.group) for (const i of JET.scan.items) if (i.group === t.dataset.group && jcan(i)) set(i.id, t.checked);
+  jSure = ''; renderJettison();
+});
+$('#jetBox').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-jet]'); if (!b) return; const [verb, id] = b.dataset.jet.split('|');
+  if (verb === 'scan') return jetScan();
+  if (verb === 'open') { if (!jOpen.delete(id)) jOpen.add(id); return renderJettison(); }
+  if (verb === 'plain') return jetDo('scan');
+  if (verb === 'open-chat') return jetDo('open');
+  if ((verb === 'clean' || verb === 'discard') && Date.now() - jSureAt < 700) return;                   // a double click is not a yes
+  if ((verb === 'clean' || verb === 'discard') && Date.now() - jSureAt > 12e4) { jSure = ''; return renderJettison(); }   // asked long ago: ask again
+  if (verb === 'clean') return jetDo('clean', { scan: JET.scan.id, items: JET.scan.items.filter((i) => jcan(i) && jTicks.has(i.id)).map((i) => i.id) });
+  if (verb === 'restore' || verb === 'discard') return jetDo(verb, { id });
+  if (verb === 'best') jTicks = new Set(JET.scan.items.filter((i) => jcan(i) && JET.advice.items[i.id]?.verdict === 'clear').map((i) => i.id));
+  jSure = verb === 'sure' ? id : ''; jSureAt = Date.now(); renderJettison();
+});
+
 function connect() {
   const es = new EventSource('/api/stream');
-  es.onopen = () => setLive(true);
-  es.onerror = () => { setLive(false); };
+  let lost = false;
+  es.onopen = () => { setLive(true); if (lost) { lost = false; loadJettison(); loadStorage(); } };
+  es.onerror = () => { lost = true; setLive(false); };
   es.onmessage = (m) => {
     const { t, data } = JSON.parse(m.data);
     if (t === 'job') { const i = S.jobs.findIndex((j) => j.id === data.id); if (i >= 0) S.jobs[i] = data; else S.jobs.unshift(data); if (openJob === data.id) openDrawer(data.id); }
@@ -805,6 +1139,9 @@ function connect() {
     else if (t === 'models') { if (CAT.groups.length) { CAT.discovery = data; loadCatalog(); } }
     else if (t === 'consensus') { const i = (S.consensus ||= []).findIndex((c) => c.id === data.id); if (i >= 0) S.consensus[i] = data; else S.consensus.push(data); }
     else if (t === 'host') S.host = data;
+    else if (t === 'local') { setLocal(data); return; }
+    else if (t === 'storage') { setStorage(data); return; }
+    else if (t === 'jettison') { setJettison(data); return; }
     else if (t === 'claude') { S.claude = data.claude; S.claudeApp = data.claudeApp; if (CAT.groups.length) loadCatalog(); }
     else if (t === 'chats') { if (view === 'chats') loadChats(); return; }
     schedule();
@@ -1402,13 +1739,15 @@ $('#mForm').addEventListener('submit', async (e) => {
 
 // ---------- command palette + keyboard ----------
 const CMDS = () => [
-  ...Object.entries(VIEWS).map(([k, v]) => ({ g: '→', t: 'Go to ' + v[0], s: v[1], k: k === 'ask' ? 'G A' : 'G ' + k[0].toUpperCase(), run: () => go(k) })),
+  ...Object.entries(VIEWS).filter(([k]) => k !== 'jettison' || jetOn()).map(([k, v]) => ({ g: '→', t: 'Go to ' + v[0], s: v[1], k: k === 'ask' ? 'G A' : k === 'jettison' ? 'G T' : 'G ' + k[0].toUpperCase(), run: () => go(k) })),
   { g: '+', t: 'New mission', s: 'type a task, pick the crew', k: 'N', run: () => cmd('new-mission') },
   { g: '+', t: 'New job', s: 'hand one step to a worker', k: 'Shift N', run: () => cmd('new-job') },
   { g: '+', t: 'Launch a squad', s: 'lead plans, crew builds', k: 'Shift S', run: () => { go('squads'); $('#squadForm').task.focus(); } },
   { g: '?', t: 'Ask several models', s: 'side-by-side answers', run: () => { go('ask'); $('#askForm').question.focus(); } },
   { g: '+', t: 'Connect a provider', s: 'OpenAI, DeepSeek, OpenRouter, Ollama, any OpenAI-compatible URL', run: () => { go('providers'); $('#provForm').id.focus(); } },
   ...(S.recipes || []).map((r) => ({ g: '⎇', t: r.label, s: 'git chore on the open repository', run: () => runRecipe(r.id) })),
+  ...LOCAL.apps.flatMap((a) => [a.state !== 'on' && { g: '▶', t: 'Start ' + a.name, s: 'local AI on this computer', run: () => { go('local'); localDo(a.id, 'start'); } }, a.state !== 'off' && { g: '■', t: 'Stop ' + a.name, s: 'end every process, free the memory', run: () => { go('local'); localDo(a.id, 'stop'); } }].filter(Boolean)),
+  ...(jetOn() ? [{ g: '✓', t: 'Scan drive C', s: 'Claude lists caches and leftovers; you choose what goes', run: () => { go('jettison'); jetScan(); } }] : []),
   { g: '✓', t: 'Run the exam now', s: 'canary for the light model', run: () => cmd('canary') },
   { g: '⌨', t: 'Keyboard shortcuts', k: '?', run: () => cmd('keys') },
   ...visibleJobs().slice(0, 40).map((j) => ({ g: '▸', t: j.id + '  ' + j.title, s: STATUS_TXT[j.status] || j.status, run: () => openDrawer(j.id) })),
@@ -1432,7 +1771,7 @@ function cmd(name) {
 function showKeys() {
   $('#dTitle').textContent = 'Keyboard shortcuts';
   const mod = IS_MAC ? '⌘' : 'Ctrl';
-  const K = [[mod + ' K', 'Search and commands'], ['N', 'New mission'], ['Shift N', 'New job'], ['G M', 'Mission'], ['Shift S', 'New squad'], ['/', 'Search'], ['G D', 'Deck'], ['G J', 'Jobs'], ['G S', 'Squads'], ['G A', 'Ask several'], ['G G', 'Git & GitHub'], ['G P', 'Providers'], ['G R', 'Routing'], ['G I', 'Inspector'], ['G C', 'Chats'], ['J / K', 'Next / previous strip'], ['Enter', 'Open the selected strip'], ['A / R / B', 'Approve, reject, send back (in a job)'], [mod + ' Enter', 'Send a form'], ['Esc', 'Close'], ['?', 'This list']];
+  const K = [[mod + ' K', 'Search and commands'], ['N', 'New mission'], ['Shift N', 'New job'], ['G M', 'Mission'], ['Shift S', 'New squad'], ['/', 'Search'], ['G D', 'Deck'], ['G J', 'Jobs'], ['G S', 'Squads'], ['G A', 'Ask several'], ['G G', 'Git & GitHub'], ['G P', 'Providers'], ['G R', 'Routing'], ['G I', 'Inspector'], ['G C', 'Chats'], ['G L', 'Local AI'], ...(jetOn() ? [['G T', 'Jettison']] : []), ['J / K', 'Next / previous strip'], ['Enter', 'Open the selected strip'], ['A / R / B', 'Approve, reject, send back (in a job)'], [mod + ' Enter', 'Send a form'], ['Esc', 'Close'], ['?', 'This list']];
   $('#dBody').innerHTML = `<div class="keys">${K.map(([k, d]) => `<div><span>${d}</span><kbd>${k}</kbd></div>`).join('')}</div>
     <div><b style="display:block;margin:10px 0 6px">From a terminal</b><pre class="out">wingman status            what the crew is doing
 wingman run "brief" -w    one job, wait for it
@@ -1461,7 +1800,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { if ($('#drawer').classList.contains('show')) showDrawer(false); else document.activeElement?.blur(); return; }
   if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
   if (gPending && Date.now() - gPending < 1200) {
-    const map = { m: 'mission', d: 'deck', j: 'jobs', s: 'squads', a: 'ask', g: 'git', p: 'providers', r: 'routing', i: 'inspector', c: 'chats' };
+    const map = { m: 'mission', d: 'deck', j: 'jobs', s: 'squads', a: 'ask', g: 'git', p: 'providers', r: 'routing', i: 'inspector', c: 'chats', l: 'local', ...(jetOn() ? { t: 'jettison' } : {}) };
     gPending = 0; if (map[e.key.toLowerCase()]) { e.preventDefault(); go(map[e.key.toLowerCase()]); } return;
   }
   if (e.key === 'g') { gPending = Date.now(); return; }
@@ -1612,7 +1951,7 @@ for (const id of ['#jobCwd', '#squadCwd', '#askCwd', '#mCwd']) $(id).value = rem
 setMode(mMode);
 $('#repo').value = remember('repo') || remember('cwd');
 go(location.hash.slice(1) || 'mission', false);
-load().then(() => { connect(); loadChats(); loadProviders(); });
+load().then(() => { connect(); loadChats(); loadProviders(); loadLocal(); loadStorage(); loadJettison(); });
 setInterval(() => { if (view === 'deck') renderBoard(); if (view === 'mission') renderMission(); }, 5000);
 </script>
 </body>

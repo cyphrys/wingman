@@ -1,0 +1,77 @@
+// Jettison in the app: routes, the Claude chat and its tool, on a made-up PC. Usage: node test/t19-jettison-page.mjs <testDataDir>
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import { spawn } from 'node:child_process';
+import { fakePc } from './fake-pc.mjs';
+const ROOT = path.resolve(process.argv[2]); fs.rmSync(ROOT, { recursive: true, force: true }); const DATA = path.join(ROOT, 'data'); fs.mkdirSync(DATA, { recursive: true });
+const PORT = 4783, B = `http://127.0.0.1:${PORT}`, SRC = path.join(import.meta.dirname, '..', 'src');
+const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process.exitCode = 1; };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), has = (p) => fs.existsSync(p);
+const F = fakePc(path.join(ROOT, 'pc')), env = { ...process.env, WINGMAN_DATA: DATA, WINGMAN_JETTISON_PC: F.file };
+fs.writeFileSync(path.join(DATA, 'config.json'), JSON.stringify({ port: PORT, canaryDaily: false, modelCheckHours: 0 }));
+let broker; const up = async () => { broker = spawn(process.execPath, [path.join(SRC, 'broker.mjs')], { env, stdio: 'ignore', windowsHide: true }); for (let i = 0; i < 120; i++) { try { if ((await fetch(B + '/health')).ok) return; } catch { /* not yet */ } await sleep(250); } };
+let mcp;
+try {
+  await up(); for (let i = 0; i < 100 && !fs.existsSync(path.join(DATA, 'token')); i++) await new Promise((r) => setTimeout(r, 50)); const token = () => fs.readFileSync(path.join(DATA, 'token'), 'utf8');
+  const call = async (method, p, body, extra = {}) => { const r = await fetch(B + p, { method, headers: { 'x-wingman-token': token(), 'content-type': 'application/json', ...extra }, body: body && JSON.stringify(body) }); return { code: r.status, ...(await r.json()) }; };
+  const act = (verb, b = {}) => call('POST', '/api/jettison/' + verb, { ...b, wait: true }), chat = { 'x-wingman-session': 'chat-1' };
+  let v = await call('GET', '/api/jettison'); ok(v.enabled && !v.scan && !v.op, 'opening the page never starts a scan');
+  ok((await call('GET', '/api/jettison', null, { 'x-wingman-token': 'no' })).code === 403 && (await call('POST', '/api/jettison/scan', {}, { 'x-wingman-token': 'no' })).code === 403, 'the token is needed');
+  ok((await call('GET', '/api/jettison/brief', null, chat)).code === 404, 'without a list a chat gets a clear answer');
+  for (const verb of ['start', 'scan', 'clean', 'restore', 'discard', 'open']) ok((await call('POST', '/api/jettison/' + verb, {}, chat)).code === 403 && (await call('POST', '/api/jettison/' + verb, { session: 'chat-1' })).code === 403, `a chat cannot ${verb}`);
+  ok((await call('POST', '/api/jettison/format', {})).code === 404 && (await call('POST', '/api/jettison/constructor', {})).code === 404, 'an unknown action is refused');
+  const seen = [], ctl = new AbortController(), st = await fetch(B + '/api/stream', { signal: ctl.signal });
+  (async () => { try { let buf = ''; for await (const c of st.body) { buf += Buffer.from(c); let i; while ((i = buf.indexOf('\n\n')) >= 0) { const l = buf.slice(0, i); buf = buf.slice(i + 2); if (l.startsWith('data: ')) { const m = JSON.parse(l.slice(6)); if (m.t === 'jettison') seen.push(m.data); } } } } catch { /* closed */ } })();
+  const [a, b2] = await Promise.all([act('scan'), sleep(5).then(() => act('scan'))]); ok([a.code, b2.code].sort().join() === '200,409', 'a second click while it works is refused');
+  v = await call('GET', '/api/jettison'); await sleep(200); ctl.abort();
+  ok(seen[0].op?.text === 'Starting' && seen.at(-1).op === null && seen.at(-1).scan.id === v.scan.id, 'open windows see the start and the result');
+  ok(!JSON.stringify(v).includes('"secret"'), 'the engine\'s internal marks never leave it');
+  ok(!v.asked && !v.waiting, 'the plain scan opens no chat');
+  const item = (n) => v.scan.items.find((i) => i.name === n), zip = item('holiday photos.zip'), pip = v.scan.items.find((i) => i.id === 'pip'), tg = v.scan.items.find((i) => i.id === 'telegram');
+
+  mcp = spawn(process.execPath, [path.join(SRC, 'mcp.mjs')], { env: { ...env, CLAUDE_CODE_SESSION_ID: 'chat-1' }, stdio: ['pipe', 'pipe', 'inherit'], windowsHide: true }); let out = '', n = 0; const wait = new Map();
+  mcp.stdout.on('data', (d) => { out += d; let i; while ((i = out.indexOf('\n')) >= 0) { const m = JSON.parse(out.slice(0, i)); out = out.slice(i + 1); wait.get(m.id)?.(m); } });
+  const tool = (args) => new Promise((r) => { wait.set(++n, (m) => { const t = m.result.content[0].text; r({ err: !!m.result.isError, text: t, ...(m.result.isError ? {} : JSON.parse(t)) }); }); mcp.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: n, method: 'tools/call', params: { name: 'wingman_jettison', arguments: args } }) + '\n'); });
+  const list = await tool({ action: 'read' }); ok(list.scan === v.scan.id && list.items.length === v.scan.items.length && !list.text.includes(JSON.stringify(F.pc.home).slice(1, -1)), 'the chat reads the list with its tool, Wingman off, home folder written as ~');
+  const V = (id, verdict = 'clear', why = 'ok') => ({ id, verdict, why });
+  ok((await tool({ action: 'advise', scan: 's-old', items: [V('pip')] })).err, 'verdicts for another list are refused');
+  ok(/not in the list/.test((await tool({ action: 'advise', scan: list.scan, items: [V('pip'), V('C:\\Windows')] })).text) && !(await call('GET', '/api/jettison')).advice, 'a path instead of an id is refused, and nothing of that answer is kept');
+  ok((await tool({ action: 'advise', scan: list.scan, items: [V('pip', 'delete')] })).err && (await tool({ action: 'advise', scan: list.scan, items: [] })).err, 'an unknown verdict and an empty answer are refused');
+  const said = await tool({ action: 'advise', scan: list.scan, summary: 'Fine\u202e\nto go' + 'x'.repeat(900), items: [V('pip', 'clear', '<img src=x onerror=alert(1)>' + 'y'.repeat(500)), V(zip.id), V('recycle-bin')], found: [{ name: 'Old game\nfolder', path: 'C:\\Games', gb: 30, why: 'Not opened for years' }, { why: 'no name' }, 7] });
+  v = await call('GET', '/api/jettison'); ok(said.ok && said.without_verdict.includes('gradle') && v.advice.items.pip.verdict === 'clear' && v.advice.items['recycle-bin'].verdict === 'you', 'verdicts arrive, missing ones are named, shown-only things are never "clear"');
+  ok(v.advice.summary.length === 400 && !/[\n\u202e]/.test(v.advice.summary) && v.advice.items.pip.why.length === 200, 'what a chat writes is one line, short, without hidden characters');
+  ok(!(await call('GET', '/api/chats')).chats?.some?.((c) => c.id === 'chat-1' && c.on) && !JSON.stringify((() => { try { return JSON.parse(fs.readFileSync(path.join(DATA, 'chats.json'), 'utf8')); } catch { return {}; } })()['chat-1'] || {}).includes('true'), 'sending verdicts does not switch Wingman on for the chat');
+  ok(v.advice.found.length === 1 && v.advice.found[0].gb === 30 && !/[\n]/.test(v.advice.found[0].name) && !v.scan.items.some((i) => /Old game/.test(i.name)), 'what Claude found itself is shown apart and never joins the list');
+  // the Scan button: straight to Claude
+  let w = await act('start'); const url = w.asked?.url || '', q = decodeURIComponent(url);
+  ok(w.waiting && w.asked.how === 'send' && url.startsWith('claude://code/new?q=') && /action "scan"/.test(q) && !/holiday|Ignore your/.test(q) && w.scan.id === v.scan.id, 'Scan opens a Claude chat that scans, not a list first; its message holds no file names');
+  ok((await act('open')).code === 404, 'without a chat of its own there is nothing to open');
+  const phone = { data: path.join(ROOT, 'phone'), got: [] }; fs.mkdirSync(phone.data); fs.writeFileSync(path.join(phone.data, 'token'), 'tok');
+  let reply = { id: 'local_11111111-2222-3333-4444-555555555555' }; const srv = http.createServer((rq, rs) => { let b = ''; rq.on('data', (c) => { b += c; }); rq.on('end', () => { phone.got.push({ url: rq.url, tok: rq.headers['x-token'], ...JSON.parse(b) }); setTimeout(() => { rs.writeHead(reply.id ? 200 : 500); rs.end(JSON.stringify(reply)); }, 150); }); }); await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  fs.writeFileSync(path.join(DATA, 'phone.json'), JSON.stringify({ port: srv.address().port, data: phone.data }));
+  const two = await Promise.all([act('start'), sleep(40).then(() => act('start'))]); w = two[0]; ok(w.asked.how === 'direct' && w.asked.chat === reply.id && two[1].code === 409 && phone.got.length === 1 && phone.got[0].url === '/scan' && phone.got[0].tok === 'tok', 'with Wingman Phone the chat starts by itself, once, without a press on Send');
+  ok((await act('open')).ok !== false && (await act('open')).enabled, 'its chat can be opened');
+  const l2 = await tool({ action: 'scan' }); w = await call('GET', '/api/jettison'); ok(!l2.err && l2.scan !== list.scan && w.scan.id === l2.scan && w.waiting && !w.advice, 'Claude scans itself; the page shows the list and still waits for the verdicts');
+  await tool({ action: 'advise', scan: l2.scan, summary: 'ok', items: [V('pip')] }); w = await call('GET', '/api/jettison'); ok(!w.waiting && w.asked.done && w.advice.items.pip, 'with the verdicts the wait ends');
+  await act('start'); w = await act('scan'); ok(!w.waiting && !w.advice, 'the user can go on without Claude');
+  reply = { error: 'asleep' }; w = await act('start'); ok(w.asked.how === 'send' && w.asked.url, 'when the chat cannot start by itself, the link opens one'); srv.close(); fs.rmSync(path.join(DATA, 'phone.json'));
+  const l3 = await tool({ action: 'scan' }); await tool({ action: 'advise', scan: l3.scan, items: [V('pip')] }); w = await call('GET', '/api/jettison'); list.scan = l3.scan; v = w;
+  const from = async (site) => /const FROM_LINK = 'link'/.test(await (await fetch(B + '/', { headers: site ? { 'sec-fetch-site': site } : {} })).text());
+  ok(await from('cross-site') && await from('same-site') && !(await from('none')) && !(await from('')), 'the page knows when another site opened it, and then starts no scan by itself');
+  ok(w.scan.drive.holdHere === false && w.days === 7, 'the page knows where and how long files are held');
+  ok(!zip.tick && !v.scan.items.find((i) => i.id === zip.id).tick && has(F.zip) && has(path.join(F.pc.local, 'pip', 'cache', 'wheel')), 'a verdict ticks nothing and cleans nothing');
+  broker.kill(); await sleep(500); await up(); v = await call('GET', '/api/jettison'); ok(v.advice?.items.pip && v.scan.id === list.scan, 'list and verdicts are still there after a restart');
+
+  let r = await act('clean', { scan: 's-old', items: ['pip'] }); ok(/not the newest/.test(r.error) && !r.op, 'cleaning an old list is refused with a reason');
+  r = await act('clean', { scan: v.scan.id, items: ['pip', zip.id, tg.id] }); const did = Object.fromEntries(r.last.did.map((d) => [d.id, d]));
+  ok(did.pip.ok && !has(path.join(F.pc.local, 'pip', 'cache', 'wheel')) && has(path.join(F.pc.home, '.gradle', 'caches', 'jar')), 'only the chosen things go');
+  ok(!did.telegram.ok && /telegram is running/.test(did.telegram.text), 'a running app keeps its cache, and the page says so');
+  ok(!has(F.zip) && r.held.length === 1 && r.held[0].name === zip.name && has(F.chat), 'a download is held, chats are still there');
+  ok(!r.scan && !r.advice && (await tool({ action: 'advise', scan: list.scan, items: [V('pip')] })).err, 'after a clean the list and its verdicts are gone');
+  const h = r.held[0].id; r = await act('restore', { id: h }); ok(has(F.zip) && !r.held.length && !r.error, 'Restore puts it back');
+  r = await act('restore', { id: h }); ok(/no longer held/.test(r.error), 'a second Restore says why it can\'t');
+  r = await act('scan'); ok(!r.waiting && !r.advice, 'a new list has no old verdicts');
+  await act('clean', { scan: r.scan.id, items: [zip.id] }); r = await call('GET', '/api/jettison'); r = await act('discard', { id: r.held[0].id }); ok(!r.held.length && !has(F.zip), 'Delete now empties the hold');
+  const pic = await fetch(B + '/icons/jettison.svg'); ok(pic.ok && /svg/.test(pic.headers.get('content-type')), 'the icon is served');
+} catch (e) { ok(false, e.stack); } finally { mcp?.kill(); broker?.kill(); await sleep(400); }

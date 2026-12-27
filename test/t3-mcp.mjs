@@ -22,7 +22,7 @@ srv.stdin.write(JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initiali
 const list = await rpc('tools/list', {});
 const names = list.result.tools.map((t) => t.name);
 console.log('tools:', names.join(', '));
-ok(names.length === 13 && ['wingman_switch', 'wingman_squad', 'wingman_consensus', 'wingman_recipe'].every((n) => names.includes(n)), '13 tools listed (incl. switch, squad, consensus, recipe)');
+ok(names.length === 14 && ['wingman_jettison', 'wingman_switch', 'wingman_squad', 'wingman_consensus', 'wingman_recipe'].every((n) => names.includes(n)), '14 tools listed (incl. jettison, switch, squad, consensus, recipe)');
 const st = await tool('wingman_status', {});
 ok(!st.err && st.json.dashboard.includes('mcp-test-session'), 'status works and auto-started the broker: ' + st.json?.dashboard);
 const note = await tool('wingman_note', { text: 'Manager: planning the test', manager: 'Claude Opus 5.5' });
