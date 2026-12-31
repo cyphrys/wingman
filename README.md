@@ -160,7 +160,7 @@ wingman local stop my-ai
 
 The **Jettison** page (G then T) finds what fills your system drive: caches of AI apps, build tools and other desktop apps, Adobe and Windows leftovers, old crash reports and your Downloads.
 
-1. **Scan with Claude** starts a Claude chat right away. Claude measures drive C with `wingman_jettison`, looks at what it finds and judges every item: clear it, keep it, or your call. With [Wingman Phone](https://github.com/cyphrys/wingman-phone) on this PC the chat starts by itself; otherwise the Claude app opens with the message ready and you press Send.
+1. **Scan with Claude** starts a Claude chat: the Claude app opens with the message ready and you press Send. Claude measures drive C with `wingman_jettison`, looks at what it finds and judges every item: clear it, keep it, or your call.
 2. **The list** shows each item with its size, what it costs you if it goes, and Claude's verdict. Big things that Claude found outside the list are shown below it. Claude only reads and advises. It can't add items, tick anything for you or start a cleanup. Without the Claude app, or if you press **List without Claude**, you get the same list without verdicts.
 3. **You choose and confirm.** Caches are deleted, because their apps make them again. Files such as downloads are held for 7 days on the **Held files** tab, where Restore puts them back.
 
@@ -175,10 +175,6 @@ You can add a **Job folders** tab with a storage engine of your own, named in `s
 ```
 
 It gets one word as its argument (`status`, `check`, `apply`, `clear`, `move`, `ask`, `open`), the choice as JSON on stdin, and answers with one JSON object per line. `src/storage.mjs` describes the format. Without the file the tab stays hidden.
-
-## On your phone
-
-[Wingman Phone](https://github.com/cyphrys/wingman-phone) is a separate Android app and PC program. It rings when a Claude chat needs you, and lets you answer, steer and stop it, start new chats and run Jettison. It works with or without Wingman and uses a relay in your own free Cloudflare account.
 
 ## Who does what
 
